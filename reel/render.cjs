@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
 (async () => {
-  const out = process.argv[2] || 'reel.mp4', fps = +(process.argv[3] || 30);
+  const out = process.argv[2] || 'reel_with_voice.mp4', fps = +(process.argv[3] || 30);
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto('file://' + path.resolve(__dirname, 'reel.html') + '?render=1');
@@ -16,9 +16,9 @@ const path = require('path');
   const audioIn = fs.existsSync(voice) ? ['-i', voice] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
   console.log(fs.existsSync(voice) ? 'audio: voice.mp3' : 'audio: silent');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    ...audioIn, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-shortest',
+    ...audioIn, '-map', '0:v', '-map', '1:a', '-shortest',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    '-c:a', 'aac', '-b:a', '128k', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-af', 'apad,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < n; i++) {
     await p.evaluate(t => seek(t), i / fps);
     const buf = await p.screenshot({ type: 'jpeg', quality: 92 });
