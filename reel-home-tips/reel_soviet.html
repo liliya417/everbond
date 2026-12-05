@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Reel (funny) — 3 вещи после покупки дома</title>
+<style>
+  :root{--bg:#F4EBDD;--ink:#22223B;--muted:#6B6570;--red:#C8102E;--mustard:#E8B23A;--green:#2E7D5B;--card:#FFFDF8;--line:#E3D7C3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Inter,"Noto Color Emoji",sans-serif;color:var(--ink)}
+  .abs{position:absolute}
+  .scene{position:absolute;inset:0;opacity:0}
+  .card{background:var(--card);border-radius:40px;box-shadow:0 30px 80px rgba(34,34,59,.15),0 4px 12px rgba(34,34,59,.06)}
+  .chip{white-space:nowrap;display:inline-flex;align-items:center;gap:16px;padding:22px 34px;border-radius:999px;font-weight:800;font-size:44px}
+  .big{font-weight:900;letter-spacing:-2px}
+  #progress{position:absolute;top:96px;left:90px;right:90px;height:12px;display:flex;gap:16px}
+  #progress div{flex:1;background:var(--line);border-radius:6px;overflow:hidden}
+  #progress span{display:block;height:100%;width:0;background:var(--red);border-radius:6px}
+  .stepLabel{position:absolute;top:170px;left:90px;right:90px;font-size:40px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--red)}
+  .stepTitle{position:absolute;top:230px;left:90px;right:90px;font-size:80px;font-weight:900;line-height:1.05;letter-spacing:-1.5px}
+  /* sticky-note joke */
+  .note{position:absolute;background:#FFE680;padding:26px 30px;font-size:38px;font-weight:800;font-style:italic;line-height:1.15;
+    box-shadow:0 18px 40px rgba(0,0,0,.18);border-radius:6px;opacity:0;max-width:560px}
+  .note small{display:block;font-size:26px;font-style:normal;font-weight:700;color:#8A6D00;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
+  /* stamp */
+  .stamp{position:absolute;border:10px solid var(--red);color:var(--red);font-weight:900;font-size:56px;letter-spacing:3px;
+    padding:14px 30px;border-radius:18px;text-transform:uppercase;opacity:0;text-align:center;line-height:1.05;mix-blend-mode:multiply}
+  .stamp small{display:block;font-size:30px;letter-spacing:2px}
+  #caption{position:absolute;left:70px;right:70px;top:1395px;text-align:center;font-size:66px;font-weight:800;line-height:1.18;letter-spacing:-.5px}
+  #caption .w{display:inline-block;margin:0 9px;padding:2px 12px;border-radius:16px}
+  #caption .w.on{background:var(--ink);color:#fff}
+  #caption .w.key{color:var(--red)}
+  #caption .w.key.on{background:var(--red);color:#fff}
+  .mail-row{display:flex;align-items:center;gap:24px;padding:22px 32px;border-bottom:2px solid var(--line)}
+  .mail-ico{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:42px;flex:none}
+  .mail-from{font-size:38px;font-weight:800}
+  .mail-sub{font-size:30px;color:var(--muted);margin-top:2px}
+  .slip{position:absolute;background:#fff;border:3px solid #D8CDB8;padding:10px 18px;font-size:30px;font-weight:800;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+  .inh{display:flex;align-items:center;gap:20px;font-size:42px;font-weight:800;padding:16px 0;border-bottom:2px dashed var(--line)}
+  .inh:last-child{border-bottom:none}
+  .handle{position:absolute;bottom:70px;left:0;right:0;text-align:center;font-size:30px;color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <!-- the carpet (ковёр) pattern -->
+      <pattern id="kover" width="120" height="120" patternUnits="userSpaceOnUse">
+        <rect width="120" height="120" fill="#8E1B22"/>
+        <path d="M60 6 L114 60 L60 114 L6 60 Z" fill="#B8323A"/>
+        <path d="M60 24 L96 60 L60 96 L24 60 Z" fill="#E8B23A"/>
+        <path d="M60 40 L80 60 L60 80 L40 60 Z" fill="#1F3A5F"/>
+        <circle cx="60" cy="60" r="7" fill="#F4EBDD"/>
+        <circle cx="0" cy="0" r="12" fill="#1F3A5F"/><circle cx="120" cy="0" r="12" fill="#1F3A5F"/>
+        <circle cx="0" cy="120" r="12" fill="#1F3A5F"/><circle cx="120" cy="120" r="12" fill="#1F3A5F"/>
+      </pattern>
+      <pattern id="koverBorder" width="40" height="40" patternUnits="userSpaceOnUse">
+        <rect width="40" height="40" fill="#1F3A5F"/><path d="M20 4 L36 20 L20 36 L4 20Z" fill="#E8B23A"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div id="progress"><div><span id="p1"></span></div><div><span id="p2"></span></div><div><span id="p3"></span></div></div>
+
+  <!-- ============ S0: HOOK — the carpet ============ -->
+  <div class="scene" id="s0">
+    <svg class="abs" id="carpet" style="left:140px;top:150px" width="800" height="1180" viewBox="0 0 800 1180">
+      <rect x="0" y="0" width="800" height="1150" rx="20" fill="url(#koverBorder)"/>
+      <rect x="40" y="40" width="720" height="1070" rx="10" fill="url(#kover)"/>
+      <g stroke="#E8B23A" stroke-width="6">
+        <path d="M30 1150 v28 M70 1150 v28 M110 1150 v28 M150 1150 v28 M190 1150 v28 M230 1150 v28 M270 1150 v28 M310 1150 v28 M350 1150 v28 M390 1150 v28 M430 1150 v28 M470 1150 v28 M510 1150 v28 M550 1150 v28 M590 1150 v28 M630 1150 v28 M670 1150 v28 M710 1150 v28 M750 1150 v28"/>
+      </g>
+    </svg>
+    <div class="abs card" id="hookCard" style="left:150px;right:150px;top:420px;padding:50px 40px;text-align:center">
+      <div style="font-size:72px">🏡🔑</div>
+      <div class="big" style="font-size:150px;color:var(--red);line-height:1">3 вещи</div>
+      <div class="big" style="font-size:62px;line-height:1.05;margin-top:10px">сразу после<br>покупки дома</div>
+    </div>
+    <div class="note" id="hookNote" style="left:120px;top:1090px;max-width:840px">
+      <small>Спойлер</small>Повесить ковёр на стену в этот список не входит 😅
+    </div>
+  </div>
+
+  <!-- ============ S1: EMAIL vs пакет с пакетами ============ -->
+  <div class="scene" id="s1">
+    <div class="stepLabel">Шаг 01</div>
+    <div class="stepTitle" id="s1title">Отдельный email<br>только для дома</div>
+    <div class="abs" id="bagWrap" style="left:290px;top:500px;width:500px;height:620px">
+      <!-- papers sticking out -->
+      <div class="slip" id="sl1" style="left:60px;top:120px;transform:rotate(-14deg)">Warranty</div>
+      <div class="slip" id="sl2" style="left:250px;top:90px;transform:rotate(9deg)">Чек 🧾</div>
+      <div class="slip" id="sl3" style="left:150px;top:40px;transform:rotate(-3deg)">Invoice</div>
+      <div class="slip" id="sl4" style="left:300px;top:160px;transform:rotate(18deg)">Bill</div>
+      <svg class="abs" style="left:0;top:150px" width="500" height="470" viewBox="0 0 500 470">
+        <path d="M70 60 Q60 10 120 10 Q170 10 160 70" fill="none" stroke="#D9D3C7" stroke-width="26"/>
+        <path d="M340 70 Q330 10 380 10 Q440 10 430 60" fill="none" stroke="#D9D3C7" stroke-width="26"/>
+        <path d="M40 60 L460 60 L430 450 Q250 475 70 450 Z" fill="#FBFAF6" stroke="#D9D3C7" stroke-width="6"/>
+        <path d="M110 120 Q160 300 120 430 M380 120 Q330 300 380 430" fill="none" stroke="#ECE6DA" stroke-width="5"/>
+        <text x="250" y="260" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#C8102E">ПАКЕТ</text>
+        <text x="250" y="310" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#22223B">с пакетами</text>
+        <text x="250" y="355" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#6B6570">(и документами)</text>
+      </svg>
+    </div>
+    <div class="note" id="bagNote" style="left:90px;top:1150px;transform:rotate(-2deg)"><small>Было</small>Все документы — в пакете с пакетами</div>
+    <div class="abs card" id="inbox" style="left:90px;width:900px;top:500px;height:700px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:22px;padding:32px 32px 20px">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900">22</div>
+        <div><div style="font-size:28px;color:var(--muted);font-weight:700">Стало · входящие</div>
+          <div id="addr" style="font-size:44px;font-weight:900;white-space:nowrap">&nbsp;</div></div>
+      </div>
+      <div id="search" style="margin:4px 32px 12px;height:80px;border-radius:40px;background:#F1E8D8;display:flex;align-items:center;padding:0 30px;font-size:36px;color:var(--muted);gap:18px">
+        <span>🔍</span><span id="searchText">Поиск в почте</span><span id="cursor" style="width:3px;height:40px;background:var(--ink);opacity:0"></span>
+      </div>
+      <div class="mail-row" id="m1"><div class="mail-ico" style="background:#E2F0E8">🛡️</div><div><div class="mail-from">Warranty</div><div class="mail-sub">HVAC · гарантия 10 лет</div></div></div>
+      <div class="mail-row" id="m2"><div class="mail-ico" style="background:#FBEFD2">🧾</div><div><div class="mail-from">Receipt</div><div class="mail-sub">Холодильник (не «ЗИЛ»)</div></div></div>
+      <div class="mail-row" id="m3"><div class="mail-ico" style="background:#FBE1DC">🔨</div><div><div class="mail-from">Invoice · Contractor</div><div class="mail-sub">Roof repair</div></div></div>
+      <div class="mail-row" id="m4"><div class="mail-ico" style="background:#E3E7F4">💡</div><div><div class="mail-from">Bills</div><div class="mail-sub">Свет · вода · газ</div></div></div>
+    </div>
+    <div class="abs" id="miniBag" style="left:820px;top:420px;font-size:30px;font-weight:800;text-align:center;opacity:0">
+      <div style="font-size:110px;line-height:1;filter:grayscale(.3)">🛍️</div><div style="color:var(--red)">пока, пакет</div>
+    </div>
+    <div class="note" id="searchNote" style="left:200px;top:1225px;transform:rotate(2deg);max-width:700px"><small>Бабушка</small>«В пакете я бы искала до пенсии»</div>
+  </div>
+
+  <!-- ============ S2: SAVINGS — трёхлитровая банка ============ -->
+  <div class="scene" id="s2">
+    <div class="stepLabel">Шаг 02</div>
+    <div class="stepTitle">Savings account<br>на ремонт дома</div>
+    <svg class="abs" id="jar" style="left:70px;top:500px" width="420" height="560" viewBox="0 0 420 560">
+      <defs><clipPath id="jc"><path d="M90 120 Q50 150 50 220 L50 480 Q50 530 100 530 L320 530 Q370 530 370 480 L370 220 Q370 150 330 120 Z"/></clipPath></defs>
+      <rect x="100" y="40" width="220" height="70" rx="14" fill="#C9A227"/>
+      <rect x="100" y="62" width="220" height="10" fill="#A8861A"/>
+      <g clip-path="url(#jc)">
+        <rect width="420" height="560" fill="#EAF4F4" opacity=".7"/>
+        <rect id="jarFill" x="0" y="530" width="420" height="420" fill="#4C9A6A"/>
+        <g id="bills"></g>
+      </g>
+      <path d="M90 120 Q50 150 50 220 L50 480 Q50 530 100 530 L320 530 Q370 530 370 480 L370 220 Q370 150 330 120 Z" fill="none" stroke="#9FB7B5" stroke-width="10"/>
+      <path d="M85 230 Q80 330 90 430" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".8" fill="none"/>
+      <!-- paper label -->
+      <rect x="110" y="250" width="200" height="150" rx="8" fill="#FFF7E6" stroke="#C8102E" stroke-width="5" transform="rotate(-4 210 325)"/>
+      <text x="210" y="300" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#C8102E" transform="rotate(-4 210 325)">НА ЧЁРНЫЙ</text>
+      <text x="210" y="338" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#C8102E" transform="rotate(-4 210 325)">ДЕНЬ</text>
+      <text id="jarLabel" x="210" y="382" text-anchor="middle" font-family="Inter" font-weight="900" font-size="34" fill="#22223B" transform="rotate(-4 210 325)">$0</text>
+    </svg>
+    <div class="note" id="bankNote" style="left:520px;top:560px;transform:rotate(3deg);max-width:470px"><small>Важно</small>Не в банку 🫙,<br>а в bank 🏦</div>
+    <div class="abs card" id="rule" style="left:520px;top:560px;width:470px;padding:38px 40px">
+      <div style="font-size:34px;color:var(--muted);font-weight:700">Правило</div>
+      <div class="big" style="font-size:116px;color:var(--green);line-height:1">~1%</div>
+      <div style="font-size:36px;font-weight:800;margin-top:8px">стоимости дома в год</div>
+    </div>
+    <div class="abs card" id="calc" style="left:520px;top:910px;width:470px;padding:34px 40px">
+      <div style="font-size:34px;color:var(--muted);font-weight:700">Дом за</div>
+      <div class="big" style="font-size:70px">$600 000</div>
+      <div id="calcYear" style="font-size:34px;font-weight:800;color:var(--muted)">× 1% = $6 000 / год</div>
+      <div style="height:2px;background:var(--line);margin:16px 0"></div>
+      <div id="calcMonth" class="big" style="font-size:92px;color:var(--red);line-height:1">$<span id="mNum">0</span><span style="font-size:42px;color:var(--ink)"> / мес</span></div>
+    </div>
+    <div class="abs" id="breakRow" style="left:70px;right:70px;top:1000px;display:flex;gap:30px">
+      <div class="card" id="br1" style="flex:1;padding:26px;text-align:center">
+        <div style="font-size:84px">❄️</div><div style="font-size:36px;font-weight:900">Air conditioner</div>
+        <div class="ussr" style="font-size:28px;font-weight:700;color:var(--muted);margin-top:8px">в СССР: открыть форточку</div>
+        <div class="brx" style="font-size:30px;font-weight:800;color:var(--red);margin-top:8px">сломался</div>
+      </div>
+      <div class="card" id="br2" style="flex:1;padding:26px;text-align:center">
+        <div style="font-size:84px">🚿</div><div style="font-size:36px;font-weight:900">Water heater</div>
+        <div class="ussr" style="font-size:28px;font-weight:700;color:var(--muted);margin-top:8px">в СССР: кастрюля на плите</div>
+        <div class="brx" style="font-size:30px;font-weight:800;color:var(--red);margin-top:8px">сломался</div>
+      </div>
+    </div>
+    <div class="stamp" id="stamp2" style="left:560px;top:600px;transform:rotate(-12deg)">Деньги есть<small>чёрный день отменён</small></div>
+  </div>
+
+  <!-- ============ S3: TERM LIFE — наследство ============ -->
+  <div class="scene" id="s3">
+    <div class="stepLabel" id="s3label">Шаг 03 · самое важное</div>
+    <div class="stepTitle" id="s3title">Term life полис<br>на сумму mortgage</div>
+    <svg class="abs" id="famHouse" style="left:290px;top:440px" width="500" height="430" viewBox="0 0 600 520">
+      <g id="umb" opacity="0">
+        <path d="M40 210 Q300 -60 560 210 Q495 170 430 210 Q365 170 300 210 Q235 170 170 210 Q105 170 40 210 Z" fill="#2E7D5B"/>
+        <text x="300" y="150" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#fff">TERM LIFE</text>
+      </g>
+      <path d="M110 330 L300 200 L490 330" fill="#F4EBDD" stroke="#22223B" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="150" y="315" width="300" height="200" fill="url(#kover)" stroke="#22223B" stroke-width="18"/>
+      <g id="fam" opacity="0">
+        <circle cx="225" cy="390" r="22" fill="#22223B"/><rect x="200" y="418" width="50" height="78" rx="22" fill="#22223B"/>
+        <circle cx="300" cy="385" r="24" fill="#fff"/><rect x="273" y="415" width="54" height="82" rx="24" fill="#fff"/>
+        <circle cx="370" cy="420" r="17" fill="#E8B23A"/><rect x="351" y="442" width="38" height="54" rx="17" fill="#E8B23A"/>
+      </g>
+    </svg>
+    <div class="abs card" id="inherit" style="left:90px;right:90px;top:890px;padding:26px 44px">
+      <div style="font-size:32px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Что останется семье</div>
+      <div class="inh" id="i1">🥃 Сервант с хрусталём <span style="margin-left:auto;color:var(--green)">✓</span></div>
+      <div class="inh" id="i2">🧶 Ковёр (тот самый) <span style="margin-left:auto;color:var(--green)">✓</span></div>
+      <div class="inh" id="i3"><span id="mortTxt">🏦 Mortgage $480 000</span> <span id="mortMark" style="margin-left:auto;color:var(--red)">😬</span></div>
+    </div>
+    <div class="abs" id="domDolg" style="left:0;right:0;top:190px;display:flex;justify-content:center;gap:40px;opacity:0">
+      <div class="card" style="padding:26px 48px;font-size:64px;font-weight:900;color:var(--green)">🏡 Дом</div>
+      <div class="card" style="padding:26px 48px;font-size:64px;font-weight:900;color:#9CA3AF;position:relative">Долг
+        <div id="strike" style="position:absolute;left:30px;top:50%;height:8px;width:0;background:var(--red);border-radius:4px"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ S4: CTA ============ -->
+  <div class="scene" id="s4">
+    <div class="abs" style="left:0;right:0;top:230px;display:flex;justify-content:center;gap:36px">
+      <div class="card" id="save" style="width:430px;padding:40px 24px;text-align:center">
+        <svg width="110" height="130" viewBox="0 0 120 140"><path d="M20 10 H100 V130 L60 100 L20 130 Z" fill="#C8102E"/></svg>
+        <div style="font-size:48px;font-weight:900;margin-top:12px">Сохраните</div>
+        <div style="font-size:28px;font-weight:700;color:var(--muted);margin-top:6px">как бабушка — пакеты</div>
+      </div>
+      <div class="card" id="share" style="width:430px;padding:40px 24px;text-align:center">
+        <svg width="130" height="130" viewBox="0 0 140 140"><path d="M10 65 L130 10 L95 130 L68 85 Z" fill="#22223B"/><path d="M68 85 L130 10" stroke="#fff" stroke-width="8"/></svg>
+        <div style="font-size:48px;font-weight:900;margin-top:12px">Отправьте</div>
+        <div style="font-size:28px;font-weight:700;color:var(--muted);margin-top:6px">куме, свату, соседу</div>
+      </div>
+    </div>
+    <div class="abs card" id="dm" style="left:90px;right:90px;top:700px;padding:44px">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:30px">
+        <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#E8B23A,#C8102E)"></div>
+        <div style="font-size:38px;font-weight:900">Direct</div>
+      </div>
+      <div style="display:inline-block;background:#3B82F6;color:#fff;font-size:42px;font-weight:700;padding:26px 36px;border-radius:40px 40px 10px 40px;float:right;max-width:760px">
+        <span id="dmText"></span><span id="dmCursor">|</span></div>
+      <div style="clear:both"></div>
+    </div>
+    <div class="abs chip" id="dmBtn" style="left:50%;top:1140px;background:var(--red);color:#fff;font-size:50px;padding:30px 50px">✉️ Напишите мне в Direct</div>
+  </div>
+
+  <div class="stamp" id="stampOk" style="left:560px;top:1180px;transform:rotate(-10deg)">Одобрено<small>бабушкой</small></div>
+
+  <div id="caption"></div>
+  <div class="handle" id="disc">Образовательный контент · не является финансовой консультацией</div>
+</div>
+
+<script src="words.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const easeOut=x=>1-Math.pow(1-x,3);
+const easeInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function pop(el,t,a,dur=.45,base=''){const p=prog(t,a,a+dur);el.style.opacity=clamp(p*2);el.style.transform=`${base} scale(${.6+.4*back(p)})`;}
+function slideUp(el,t,a,dur=.5,dist=60,base=''){const p=easeOut(prog(t,a,a+dur));el.style.opacity=p;el.style.transform=`${base} translateY(${(1-p)*dist}px)`;}
+// pop in at a, fade out at b
+function window_(el,t,a,b,rot=0){const p=prog(t,a,a+.4),q=prog(t,b,b+.3);el.style.opacity=Math.min(clamp(p*2),1-q);el.style.transform=`rotate(${rot}deg) scale(${.6+.4*back(p)})`;}
+// rubber stamp slam
+function stamp(el,t,a,b,rot){const p=prog(t,a,a+.25),q=prog(t,b,b+.3);el.style.opacity=Math.min(p,1-q)*.92;el.style.transform=`rotate(${rot}deg) scale(${2.2-1.2*easeOut(p)})`;}
+function sceneAlpha(t,a,b,f=.35){return Math.min(prog(t,a-f,a),1-prog(t,b-f,b));}
+function typeText(t,a,b,s){return s.slice(0,Math.round(prog(t,a,b)*s.length));}
+const SCENES=[['s0',0,4.75],['s1',4.75,20.25],['s2',20.25,36.0],['s3',36.0,48.05],['s4',48.05,99]];
+
+const chunks=[];{let cur=[];WORDS.forEach((w,i)=>{cur.push(i);const brk=/[.,—!?]$/.test(w[0])||w[3]==='email'||cur.length>=3||(WORDS[i+1]&&WORDS[i+1][3]==='email');if(brk){chunks.push(cur);cur=[];}});if(cur.length)chunks.push(cur);}
+let lastChunk=-1;
+function renderCaption(t){
+  let ci=-1;
+  for(let k=0;k<chunks.length;k++){const s=WORDS[chunks[k][0]][1];const nextS=k+1<chunks.length?WORDS[chunks[k+1][0]][1]:1e9;const e=Math.min(WORDS[chunks[k].at(-1)][2]+.6,nextS);if(t>=s-.05&&t<e){ci=k;break;}}
+  const el=$('caption');
+  if(ci!==lastChunk){el.innerHTML=ci<0?'':chunks[ci].map(i=>`<span class="w${KEY.has(WORDS[i][0])?' key':''}" data-i="${i}">${WORDS[i][0]}</span>`).join(' ');lastChunk=ci;}
+  if(ci<0)return;
+  const s=WORDS[chunks[ci][0]][1];const p=easeOut(prog(t,s-.05,s+.15));
+  el.style.opacity=p;el.style.transform=`translateY(${(1-p)*20}px) scale(${.96+.04*p})`;
+  el.querySelectorAll('.w').forEach(sp=>{const w=WORDS[+sp.dataset.i];sp.classList.toggle('on',t>=w[1]-.03&&t<Math.max(w[2],w[1]+.18)+.05);});
+}
+
+// money bills inside jar
+(function(){const g=$('bills');let h='';for(let i=0;i<14;i++){const x=70+(i*53)%260,y=520-Math.floor(i/3)*70-((i*37)%30);h+=`<g class="bill" data-y="${y}" transform="translate(${x} ${y}) rotate(${(i*29)%50-25})"><rect width="90" height="44" rx="5" fill="#86C29A" stroke="#2E7D5B" stroke-width="3"/><text x="45" y="31" text-anchor="middle" font-family="Inter" font-weight="900" font-size="24" fill="#1D5A3E">$</text></g>`;}g.innerHTML=h;})();
+
+window.render=function(t){
+  $('p1').style.width=prog(t,4.75,20.25)*100+'%';$('p2').style.width=prog(t,20.25,36)*100+'%';$('p3').style.width=prog(t,36,48.05)*100+'%';
+  $('progress').style.opacity=Math.min(prog(t,4.4,4.8),1-prog(t,47.8,48.3));
+  for(const [id,a,b] of SCENES){const el=$(id);const al=sceneAlpha(t,a,b);el.style.opacity=al;el.style.display=al>.001?'block':'none';}
+
+  // S0 — carpet unrolls from top, card pops, note
+  if(t<5){
+    const c=$('carpet');const u=easeOut(prog(t,0,.7));c.style.clipPath=`inset(0 0 ${(1-u)*100}% 0)`;c.style.transform=`rotate(${Math.sin(t*2)*.6}deg)`;
+    pop($('hookCard'),t,.4,.5);
+    window_($('hookNote'),t,2.6,99,-3);
+  }
+  // S1 — bag, then inbox
+  if(t>4 && t<21){
+    slideUp($('s1title'),t,4.85,.5,40);
+    const bw=$('bagWrap');const bp=easeOut(prog(t,5.0,5.5)),bo=prog(t,8.4,8.8);
+    bw.style.opacity=bp*(1-bo);bw.style.transform=`translateY(${(1-bp)*100}px) rotate(${Math.sin(t*9)*2.5*(t>6&&t<8.4?1:0)}deg) scale(${1-.4*bo})`;
+    ['sl1','sl2','sl3','sl4'].forEach((id,i)=>{const e=$(id);e.style.marginTop=(Math.sin(t*6+i)*6)+'px';});
+    window_($('bagNote'),t,5.9,8.4,-2);
+    slideUp($('inbox'),t,8.6,.6,120);
+    $('miniBag').style.opacity=prog(t,9,9.4)*(1-prog(t,17.6,17.9));
+    $('miniBag').style.transform=`rotate(${Math.sin(t*4)*8}deg)`;
+    const addr='22mainstreet@gmail.com';$('addr').textContent=t<9.28?'Новый ящик для дома':typeText(t,9.28,12.3,addr);$('addr').style.color=t<9.28?'var(--muted)':'var(--ink)';
+    const times=[12.96,14.0,14.56,16.24];
+    ['m1','m2','m3','m4'].forEach((id,i)=>{const el=$(id);const p=easeOut(prog(t,times[i],times[i]+.45));
+      const hl=prog(t,18.9,19.2);el.style.opacity=i>0?p*(1-.6*hl):p;el.style.transform=`translateX(${(1-p)*-200}px)`;
+      el.style.background=(i===0&&hl>0)?`rgba(46,125,91,${.16*hl})`:'transparent';});
+    const st=$('searchText');if(t>=18){st.textContent=typeText(t,18,18.8,'warranty');st.style.color='var(--ink)';}else{st.textContent='Поиск в почте';st.style.color='var(--muted)';}
+    $('cursor').style.opacity=(t>=17.9&&t<19.6&&Math.floor(t*3)%2===0)?1:0;
+    window_($('searchNote'),t,19.0,99,2);
+  }
+  // S2 — 3-litre jar
+  if(t>19.5 && t<36.5){
+    slideUp($('jar'),t,20.6,.6,80);
+    window_($('bankNote'),t,22.4,24.3,3);
+    let lvl=.06+.74*easeInOut(prog(t,22.5,31.6));lvl-=.3*easeInOut(prog(t,32.6,34.6));
+    $('jarFill').setAttribute('y',530-lvl*420);
+    document.querySelectorAll('.bill').forEach(b=>{b.style.opacity=(+b.dataset.y)>530-lvl*420-20?1:0;});
+    $('jarLabel').textContent='$'+(Math.round(lvl/.8*6000/100)*100).toLocaleString('en-US');
+    slideUp($('rule'),t,24.5,.5,60);
+    slideUp($('calc'),t,28.3,.5,60);
+    $('calcYear').style.opacity=prog(t,29.6,30);
+    $('mNum').textContent=Math.round(500*easeOut(prog(t,30.2,31)));
+    const shift=easeInOut(prog(t,31.6,32.2));
+    $('rule').style.opacity=Math.min(+$('rule').style.opacity,1-shift);
+    $('calc').style.opacity=Math.min(+$('calc').style.opacity,1-shift);
+    pop($('br1'),t,32.5,.45);pop($('br2'),t,33.6,.45);
+    const shake=a=>t>a&&t<a+.6?Math.sin(t*60)*8*(1-prog(t,a,a+.6)):0;
+    $('br1').style.transform+=` translateX(${shake(32.9)}px)`;$('br2').style.transform+=` translateX(${shake(34)}px)`;
+    document.querySelectorAll('.brx').forEach(e=>{const ok=t>=34.75;e.textContent=ok?'оплачено из фонда ✓':'сломался';e.style.color=ok?'var(--green)':'var(--red)';});
+    stamp($('stamp2'),t,34.75,99,-12);
+  }
+  // S3 — inheritance
+  if(t>35.4 && t<48.5){
+    const lab=$('s3label');lab.style.transform=`scale(${1+.08*Math.sin(Math.PI*prog(t,36.9,37.6))})`;lab.style.transformOrigin='left center';
+    $('s3title').style.opacity=1-prog(t,46.4,46.7);lab.style.opacity=1-prog(t,46.4,46.7);
+    slideUp($('famHouse'),t,36.2,.6,80);
+    $('fam').setAttribute('opacity',prog(t,38.4,38.9));
+    slideUp($('inherit'),t,38.6,.5,60);
+    [['i1',38.9],['i2',39.6],['i3',40.7]].forEach(([id,a])=>{const p=easeOut(prog(t,a,a+.4));$(id).style.opacity=p;$(id).style.transform=`translateX(${(1-p)*-80}px)`;});
+    const i3=$('i3');if(t>40.7&&t<41.5)i3.style.transform+=` translateX(${Math.sin(t*50)*6}px)`;
+    const um=$('umb');const up=easeOut(prog(t,42.3,43));um.setAttribute('opacity',up);um.setAttribute('transform',`translate(0 ${(1-up)*-120})`);
+    const covered=t>=44.4;$('mortTxt').innerHTML=covered?'🏦 Mortgage — закрывает полис':'🏦 Mortgage $480 000';
+    $('mortMark').textContent=covered?'✓':'😬';$('mortMark').style.color=covered?'var(--green)':'var(--red)';
+    i3.style.background=covered?`rgba(46,125,91,${.14*prog(t,44.4,44.8)})`:'transparent';i3.style.borderRadius='16px';
+    const dd=$('domDolg');slideUp(dd,t,46.7,.4,40);
+    $('strike').style.width=easeOut(prog(t,47.45,47.85))*220+'px';
+  }
+  // S4 — CTA
+  if(t>47.5){
+    pop($('save'),t,48.1,.45);pop($('share'),t,48.95,.45);
+    slideUp($('dm'),t,50.1,.5,80);
+    $('dmText').textContent=typeText(t,50.4,52.9,'Сколько стоит полис на мой mortgage?');
+    $('dmCursor').style.opacity=(t<53.2&&Math.floor(t*3)%2===0)?1:0;
+    const b=$('dmBtn');pop(b,t,52.9,.45,'translateX(-50%)');if(t>53.4)b.style.transform=`translateX(-50%) scale(${1+.05*Math.sin((t-53.4)*7)})`;
+  }
+  stamp($('stampOk'),t,54.5,99,-10);
+  $('stampOk').style.top='600px';
+  $('disc').style.opacity=prog(t,48,48.5);
+  renderCaption(t);
+};
+window.render(0);
+</script>
+</body>
+</html>
