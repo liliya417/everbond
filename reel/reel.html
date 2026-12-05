@@ -99,6 +99,7 @@
   </div>
 </div>
 
+<script src="voice.js" onerror="void 0"></script>
 <script>
 /* ================= palette ================= */
 const NAVY='#1D3557', CORAL='#FF6B6B', TEAL='#2EC4B6', YEL='#FFD166', CREAM='#FFF4E6',
@@ -486,22 +487,29 @@ const SCENES=[
   `},
 ];
 
-/* ================= timeline ================= */
+/* ================= timeline =================
+   If voice.js is loaded it sets window.VOICE = {words:[start seconds for every caption word, in order], end}
+   and captions/scenes follow the real voiceover. Otherwise timing is estimated from text length. */
 const CPS=15.5, GAP=0.38, MIN=0.9, LEAD=0.3, TAIL=1.8;
-let t=LEAD;
+const VOICE=window.VOICE||null;
+let t=LEAD, wi=0;
 const CUES=[];
-SCENES.forEach((s,si)=>{
-  s.start=t-(si===0?LEAD:0); s.c=[]; s.words=[];
-  s.cues.forEach((txt,ci)=>{
-    const dur=Math.max(MIN,txt.length/CPS+GAP);
-    const words=txt.split(/\s+/); let acc=0; const total=txt.length;
-    const wt=words.map(w=>{const st=acc/total*(dur-GAP);acc+=w.length+1;return st});
-    const cue={txt,start:t,dur,words,wt,scene:si};
-    s.c.push(t-s.start); s.words.push({words,wt});
-    CUES.push(cue); t+=dur;
+SCENES.forEach((s,si)=>{ s.c=[]; s.words=[];
+  s.cues.forEach(txt=>{
+    const words=txt.split(/\s+/); let start,wt;
+    if(VOICE){ const abs=words.map((_,k)=>VOICE.words[wi+k]); wi+=words.length; start=Math.max(0,abs[0]-0.08); wt=abs.map(a=>a-start); }
+    else { const dur=Math.max(MIN,txt.length/CPS+GAP); let acc=0; start=t;
+      wt=words.map(w=>{const st=acc/txt.length*(dur-GAP);acc+=w.length+1;return st}); t+=dur; }
+    CUES.push({txt,start,words,wt,scene:si});
   });
-  s.end=t;
 });
+CUES.forEach((c,i)=>{ c.dur=(i+1<CUES.length?CUES[i+1].start:(VOICE?VOICE.end:t))-c.start; });
+SCENES.forEach((s,si)=>{
+  const mine=CUES.filter(c=>c.scene===si);
+  s.start=si===0?0:mine[0].start; s.end=mine[mine.length-1].start+mine[mine.length-1].dur;
+  mine.forEach(c=>{s.c.push(c.start-s.start); s.words.push({words:c.words,wt:c.wt});});
+});
+SCENES.forEach((s,i)=>{ if(i+1<SCENES.length) s.end=SCENES[i+1].start; });
 SCENES[SCENES.length-1].end+=TAIL;
 const TOTAL=SCENES[SCENES.length-1].end;
 SCENES.forEach(s=>{
@@ -558,12 +566,14 @@ else{
   const fit=()=>{const s=Math.min((innerHeight-50)/1920,innerWidth/1080);stage.style.transform=`scale(${s})`;stage.style.margin=`${(1920*s-1920)/2}px ${(1080*s-1080)/2}px`;};
   addEventListener('resize',fit); fit();
   let playing=true, t0=performance.now(), pos=0;
+  const au=VOICE?new Audio('voice.mp3'):null;
+  const syncAudio=()=>{ if(!au)return; if(playing&&pos<au.duration){ if(Math.abs(au.currentTime-pos)>0.15)au.currentTime=pos; if(au.paused)au.play().catch(()=>{}); } else au.pause(); };
   const playBtn=document.getElementById('play'), scrub=document.getElementById('scrub'), tm=document.getElementById('time');
   playBtn.onclick=()=>{playing=!playing;if(playing)t0=performance.now()-pos*1000;playBtn.textContent=playing?'⏸ Пауза':'▶ Играть'};
   document.getElementById('restart').onclick=()=>{pos=0;t0=performance.now();playing=true;playBtn.textContent='⏸ Пауза'};
   scrub.oninput=()=>{pos=scrub.value/1000*TOTAL;t0=performance.now()-pos*1000};
   (function loop(){ if(playing){pos=(performance.now()-t0)/1000; if(pos>=TOTAL){pos=0;t0=performance.now();}}
-    seek(pos); scrub.value=Math.round(pos/TOTAL*1000); tm.textContent=pos.toFixed(1)+'s / '+TOTAL.toFixed(1)+'s'; requestAnimationFrame(loop); })();
+    syncAudio(); seek(pos); scrub.value=Math.round(pos/TOTAL*1000); tm.textContent=pos.toFixed(1)+'s / '+TOTAL.toFixed(1)+'s'; requestAnimationFrame(loop); })();
 }
 </script>
 </body>

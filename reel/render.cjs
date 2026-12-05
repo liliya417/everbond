@@ -11,8 +11,12 @@ const path = require('path');
   await p.evaluate(() => document.fonts.ready);
   const total = await p.evaluate(() => TOTAL);
   const n = Math.ceil(total * fps);
+  // Soundtrack: voice.mp3 next to reel.html if present, otherwise a silent track.
+  const fs = require('fs'), voice = path.resolve(__dirname, 'voice.mp3');
+  const audioIn = fs.existsSync(voice) ? ['-i', voice] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
+  console.log(fs.existsSync(voice) ? 'audio: voice.mp3' : 'audio: silent');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest',
+    ...audioIn, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-shortest',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     '-c:a', 'aac', '-b:a', '128k', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < n; i++) {
