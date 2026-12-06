@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel: 3 things for a woman's financial safety</title>
+<style>
+  :root{--navy:#1D3557;--coral:#FF6B6B;--teal:#2EC4B6;--yel:#FFD166;--cream:#FFF4E6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#111;font-family:Inter,"Inter Display","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+  #wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream);transform-origin:center center;transition:background .4s}
+  body.render #stage{transition:none}
+  #art{position:absolute;left:0;top:190px;width:1080px;height:1100px}
+  #art svg{width:100%;height:100%;overflow:visible}
+  /* top bar */
+  #bar{position:absolute;left:60px;right:60px;top:70px;height:10px;border-radius:5px;background:rgba(29,53,87,.15)}
+  #barFill{height:100%;width:0;border-radius:5px;background:var(--navy)}
+  #chip{position:absolute;left:50%;top:110px;transform:translateX(-50%);padding:14px 34px;border-radius:40px;background:var(--navy);color:#fff;font-weight:800;font-size:36px;letter-spacing:2px;white-space:nowrap;opacity:0;transition:opacity .3s}
+  body.render #chip{transition:none}
+  /* captions */
+  #cap{position:absolute;left:70px;right:70px;top:1330px;display:flex;justify-content:center}
+  #capBox{max-width:940px;padding:26px 38px;border-radius:34px;background:rgba(29,53,87,.94);color:#fff;font-weight:900;font-size:66px;line-height:1.18;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.12);transform-origin:center top}
+  #capBox:empty{display:none}
+  #capBox .w{display:inline-block;margin:0 .13em;transition:none}
+  #capBox .w.on{color:var(--yel)}
+  #capBox .w.off{opacity:.55}
+  /* controls (preview only) */
+  #ctl{display:flex;gap:12px;align-items:center;margin-top:10px;color:#ddd;font-size:14px}
+  #ctl button{background:#333;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-size:14px;cursor:pointer}
+  #ctl input{width:320px}
+  body.render #ctl{display:none}
+
+  /* ---------- animation vocabulary ---------- */
+  .a{animation-fill-mode:both;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+  .piv{transform-box:view-box!important;transform-origin:0 0!important}
+  .bot{transform-origin:center bottom!important}
+  .sceneIn{animation:sceneIn .35s ease-out both}
+  @keyframes sceneIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .pop{animation-name:pop;animation-duration:.55s;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+  @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+  .fadeUp{animation-name:fadeUp;animation-duration:.6s;animation-timing-function:ease-out}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+  .fade{animation-name:fade;animation-duration:.5s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .inL{animation-name:inL;animation-duration:.7s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+  @keyframes inL{from{transform:translateX(-1000px)}to{transform:none}}
+  .inR{animation-name:inR;animation-duration:.7s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+  @keyframes inR{from{transform:translateX(1000px)}to{transform:none}}
+  .outR{animation-name:outR;animation-duration:1.6s;animation-timing-function:ease-in}
+  @keyframes outR{from{transform:none}to{transform:translateX(900px)}}
+  .drop{animation-name:drop;animation-duration:.75s;animation-timing-function:cubic-bezier(.3,1.4,.6,1)}
+  @keyframes drop{from{transform:translateY(-700px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+  .fall{animation-name:fall;animation-duration:.55s;animation-timing-function:cubic-bezier(.5,0,.8,.6)}
+  @keyframes fall{from{transform:translateY(-650px);opacity:0}20%{opacity:1}to{transform:none;opacity:1}}
+  .stamp{animation-name:stamp;animation-duration:.35s;animation-timing-function:ease-in}
+  @keyframes stamp{from{transform:scale(3);opacity:0}to{transform:scale(1);opacity:1}}
+  .grow{animation-name:grow;animation-duration:.6s;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .draw{stroke-dasharray:1;animation-name:draw;animation-duration:.9s;animation-timing-function:ease-out}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .dim{animation-name:dim;animation-duration:.8s}
+  @keyframes dim{from{opacity:1;filter:none}to{opacity:.3;filter:grayscale(1)}}
+  .bob{animation-name:bob;animation-duration:1.6s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+  @keyframes bob{from{transform:none}to{transform:translateY(-12px)}}
+  .float{animation-name:float;animation-duration:2.2s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+  @keyframes float{from{transform:none}to{transform:translateY(-24px)}}
+  .blink{animation-name:blink;animation-duration:3.4s;animation-iteration-count:infinite}
+  @keyframes blink{0%,91%,100%{transform:none}95%{transform:scaleY(.1)}}
+  .talk{animation-name:talk;animation-duration:.2s;animation-iteration-count:infinite;animation-direction:alternate}
+  @keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+  .wave{animation-name:wave;animation-duration:.45s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+  @keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(22deg)}}
+  .pulse{animation-name:pulse;animation-duration:.7s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+  @keyframes pulse{from{transform:none}to{transform:scale(1.07)}}
+  .spin{animation-name:spin;animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:linear}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .shake{animation-name:shake;animation-duration:.5s;animation-iteration-count:3}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-14px) rotate(-3deg)}75%{transform:translateX(14px) rotate(3deg)}}
+  .wobble{animation-name:wobble;animation-duration:1.2s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+  @keyframes wobble{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+  .twinkle{animation-name:twinkle;animation-duration:.9s;animation-iteration-count:infinite;animation-direction:alternate}
+  @keyframes twinkle{from{transform:scale(.6);opacity:.4}to{transform:scale(1.15);opacity:1}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <div id="bar"><div id="barFill"></div></div>
+    <div id="chip"></div>
+    <div id="art"></div>
+    <div id="cap"><div id="capBox"></div></div>
+  </div>
+  <div id="ctl">
+    <button id="play">⏸ Pause</button>
+    <button id="restart">↺ Restart</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0">
+    <span id="time">0.0s</span>
+  </div>
+</div>
+
+<script src="voice_en.js" onerror="void 0"></script>
+<script>
+/* ================= palette ================= */
+const NAVY='#1D3557', CORAL='#FF6B6B', TEAL='#2EC4B6', YEL='#FFD166', CREAM='#FFF4E6',
+      GREEN='#06D6A0', PURPLE='#8E7DBE', SKIN='#F2C29B', SKIN_D='#E0A97F', HAIR='#4A2C1D',
+      INK='#2B2B2B', WHITE='#FFFFFF', GOLD='#F4B400', RED='#E63946', SKY='#A8DADC';
+
+/* ================= tiny SVG helpers ================= */
+const A=(cls,d,inner,extra='')=>`<g class="a ${cls}" style="--d:${(+d).toFixed(3)}s;${extra}">${inner}</g>`;
+const P=(x,y,s,inner,rot=0)=>`<g transform="translate(${x} ${y})${s!==1?` scale(${s})`:''}${rot?` rotate(${rot})`:''}">${inner}</g>`;
+const T=(x,y,size,fill,txt,w=900,anchor='middle',extra='')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}" font-family="Inter,'Segoe UI',Arial,sans-serif" ${extra}>${txt}</text>`;
+const shadow=(x,y,rx=120,ry=18)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#000" opacity=".08"/>`;
+const card=(x,y,w,h,fill=WHITE,r=36)=>`<rect x="${x}" y="${y+10}" width="${w}" height="${h}" rx="${r}" fill="#000" opacity=".08"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+const pill=(cx,cy,w,h,fill,txt,size,color=WHITE)=>`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${fill}"/>${T(cx,cy+size*.36,size,color,txt)}`;
+const check=(c=GREEN,r=44)=>`<circle r="${r}" fill="${c}"/><path d="M${-r*.45} 0 L${-r*.1} ${r*.35} L${r*.5} ${-r*.35}" stroke="#fff" stroke-width="${r*.22}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross=(c=RED,r=44)=>`<circle r="${r}" fill="${c}"/><path d="M${-r*.38} ${-r*.38} L${r*.38} ${r*.38} M${r*.38} ${-r*.38} L${-r*.38} ${r*.38}" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round"/>`;
+const star=(r=30,c=YEL)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr).toFixed(1)}return `<path d="${p}Z" fill="${c}"/>`};
+const sparkle=(x,y,d,r=26,c=YEL)=>P(x,y,1,A('pop',d,A('twinkle',d+.5,star(r,c))));
+const coin=(r=40)=>`<circle r="${r}" fill="${GOLD}"/><circle r="${r*.78}" fill="#FFCA28"/>${T(0,r*.36,r,'#B8860B','$')}`;
+const qmark=(size=120,c=CORAL)=>T(0,size*.36,size,c,'?');
+const heart=(s=1,c=CORAL)=>`<path transform="scale(${s})" d="M0 30 C -60 -20 -40 -80 0 -50 C 40 -80 60 -20 0 30Z" fill="${c}"/>`;
+
+/* ================= characters ================= */
+function face(talk){
+  return `<circle r="60" fill="${SKIN}"/>
+  ${A('blink',0,`<ellipse cx="-21" cy="-2" rx="7" ry="9" fill="${INK}"/><ellipse cx="21" cy="-2" rx="7" ry="9" fill="${INK}"/>`)}
+  <circle cx="-36" cy="18" r="10" fill="#FF8A80" opacity=".45"/><circle cx="36" cy="18" r="10" fill="#FF8A80" opacity=".45"/>
+  ${talk?P(0,27,1,A('talk',0,`<ellipse rx="13" ry="10" fill="#8B2E2E"/>`)):`<path d="M-15 21 Q0 36 15 21" stroke="#8B2E2E" stroke-width="5" fill="none" stroke-linecap="round"/>`}`;
+}
+/* arm drawn from shoulder pivot (0,0) */
+function arm(pose,skin=SKIN,sleeve=null){
+  const paths={down:'M0 0 Q-10 60 -22 120',out:'M0 0 Q40 40 70 100',up:'M0 0 Q30 -50 50 -120',hip:'M0 0 Q-35 50 -10 95',hold:'M0 0 Q-5 60 40 95',shh:'M0 0 Q55 -30 -40 -78',cheer:'M0 0 Q-20 -60 -30 -130'};
+  const d=paths[pose]||paths.down;const end=d.split(' ').slice(-2).map(Number);
+  return `<path d="${d}" stroke="${skin}" stroke-width="24" fill="none" stroke-linecap="round"/>
+  ${sleeve?`<circle r="20" fill="${sleeve}"/>`:''}<circle cx="${end[0]}" cy="${end[1]}" r="15" fill="${skin}"/>`;
+}
+function woman(o={}){
+  const dress=o.dress||PURPLE, talk=!!o.talk, nurse=!!o.nurse, hair=o.hair||HAIR;
+  const L=o.left||'down', R=o.right||'down';
+  const wave=R==='wave';
+  const top=nurse?TEAL:dress;
+  return `
+  <rect x="-36" y="-135" width="22" height="125" rx="10" fill="${SKIN}"/><rect x="14" y="-135" width="22" height="125" rx="10" fill="${SKIN}"/>
+  <ellipse cx="-28" cy="-6" rx="24" ry="11" fill="${NAVY}"/><ellipse cx="28" cy="-6" rx="24" ry="11" fill="${NAVY}"/>
+  ${nurse?`<path d="M-56 -330 Q0 -345 56 -330 L66 -120 L-66 -120 Z" fill="${TEAL}"/><rect x="-62" y="-150" width="124" height="20" fill="#25A99C"/>
+           <path d="M-20 -334 L0 -300 L20 -334" fill="none" stroke="#fff" stroke-width="5"/>
+           <rect x="20" y="-280" width="26" height="30" rx="4" fill="#25A99C"/>`
+         :`<path d="M-50 -335 Q0 -350 50 -335 L60 -235 L104 -112 Q0 -96 -104 -112 L-60 -235 Z" fill="${dress}"/>
+           <path d="M-60 -235 L60 -235" stroke="rgba(0,0,0,.12)" stroke-width="8"/>`}
+  <rect x="-14" y="-372" width="28" height="44" fill="${SKIN_D}"/>
+  ${P(-52,-322,1,arm(L,SKIN,top))}
+  ${P(52,-322,1,wave?A('wave piv',0,arm('up',SKIN,top)):arm(R==='wave'?'up':R,SKIN,top))}
+  ${nurse?`<path d="M-26 -334 Q-36 -262 0 -252 Q36 -262 26 -334" stroke="#7a8794" stroke-width="6" fill="none"/><circle cy="-248" r="11" fill="#7a8794"/><circle cy="-248" r="5" fill="#cfd8dc"/>`:''}
+  ${P(0,-432,1,`
+    <path d="M-66 -10 Q-80 50 -62 86 L-40 86 Q-52 40 -50 0Z" fill="${hair}"/><path d="M66 -10 Q80 50 62 86 L40 86 Q52 40 50 0Z" fill="${hair}"/>
+    ${face(talk)}
+    <path d="M-63 -6 Q-62 -72 0 -68 Q62 -72 63 -6 Q44 -44 6 -40 Q-20 -24 -63 -6Z" fill="${hair}"/>
+    <circle cy="-74" r="28" fill="${hair}"/>
+    ${nurse?`<path d="M-42 -50 L42 -50 L34 -86 L-34 -86Z" fill="#fff"/><path d="M-6 -78 h12 v8 h8 v12 h-8 v8 h-12 v-8 h-8 v-12 h8z" fill="${RED}"/>`:''}
+  `)}`;
+}
+function man(o={}){
+  const shirt=o.shirt||'#457B9D', talk=!!o.talk, L=o.left||'down', R=o.right||'down';
+  return `
+  <rect x="-40" y="-190" width="30" height="180" rx="12" fill="${NAVY}"/><rect x="10" y="-190" width="30" height="180" rx="12" fill="${NAVY}"/>
+  <ellipse cx="-28" cy="-6" rx="28" ry="12" fill="#3b2a20"/><ellipse cx="28" cy="-6" rx="28" ry="12" fill="#3b2a20"/>
+  <path d="M-62 -375 Q0 -390 62 -375 L58 -180 L-58 -180 Z" fill="${shirt}"/>
+  <path d="M-18 -380 L0 -350 L18 -380" fill="#fff"/>
+  <rect x="-16" y="-415" width="32" height="44" fill="${SKIN_D}"/>
+  ${P(-60,-365,1,arm(L,SKIN,shirt))}
+  ${P(60,-365,1,arm(R,SKIN,shirt))}
+  ${P(0,-478,1,`${face(talk)}
+    <path d="M-62 -6 Q-66 -76 0 -70 Q66 -76 62 -6 Q58 -40 30 -44 Q0 -30 -40 -44 Q-58 -40 -62 -6Z" fill="#3b2a20"/>`)}`;
+}
+function kid(o={}){
+  const c=o.color||CORAL, girl=o.girl!==false;
+  return P(0,0,o.s||1,`
+  <rect x="-24" y="-90" width="18" height="85" rx="8" fill="${SKIN}"/><rect x="6" y="-90" width="18" height="85" rx="8" fill="${SKIN}"/>
+  <ellipse cx="-18" cy="-5" rx="18" ry="9" fill="${NAVY}"/><ellipse cx="18" cy="-5" rx="18" ry="9" fill="${NAVY}"/>
+  ${girl?`<path d="M-36 -205 Q0 -215 36 -205 L64 -80 Q0 -68 -64 -80 Z" fill="${c}"/>`:`<path d="M-40 -205 Q0 -215 40 -205 L42 -85 L-42 -85Z" fill="${c}"/>`}
+  ${P(-36,-196,1,`<path d="M0 0 Q-14 40 -20 75" stroke="${SKIN}" stroke-width="18" fill="none" stroke-linecap="round"/>`)}
+  ${P(36,-196,1,`<path d="M0 0 Q14 40 20 75" stroke="${SKIN}" stroke-width="18" fill="none" stroke-linecap="round"/>`)}
+  ${P(0,-262,1,`
+     ${girl?`<circle cx="-48" cy="-6" r="18" fill="${o.hair||'#8D5524'}"/><circle cx="48" cy="-6" r="18" fill="${o.hair||'#8D5524'}"/>`:''}
+     <circle r="48" fill="${SKIN}"/>
+     ${A('blink',0,`<ellipse cx="-16" cy="-2" rx="6" ry="8" fill="${INK}"/><ellipse cx="16" cy="-2" rx="6" ry="8" fill="${INK}"/>`)}
+     <path d="M-12 17 Q0 29 12 17" stroke="#8B2E2E" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+     <circle cx="-30" cy="15" r="8" fill="#FF8A80" opacity=".45"/><circle cx="30" cy="15" r="8" fill="#FF8A80" opacity=".45"/>
+     <path d="M-50 -4 Q-48 -58 0 -54 Q48 -58 50 -4 Q34 -30 0 -32 Q-34 -30 -50 -4Z" fill="${o.hair||'#8D5524'}"/>`)}
+  `);
+}
+const narrator=(o={})=>woman({nurse:true,talk:true,...o});
+
+/* ================= props ================= */
+const house=(c=CORAL,w=300)=>{const h=w*.72;return `
+  <rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="#FFF" stroke="${NAVY}" stroke-width="8" rx="6"/>
+  <path d="M${-w/2-30} ${-h+6} L0 ${-h-w*.55} L${w/2+30} ${-h+6}Z" fill="${c}" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="${-w*.12}" y="${-h*.55}" width="${w*.24}" height="${h*.55}" fill="${TEAL}" stroke="${NAVY}" stroke-width="6"/>
+  <rect x="${-w*.4}" y="${-h*.75}" width="${w*.18}" height="${w*.18}" fill="${SKY}" stroke="${NAVY}" stroke-width="6"/>
+  <rect x="${w*.22}" y="${-h*.75}" width="${w*.18}" height="${w*.18}" fill="${SKY}" stroke="${NAVY}" stroke-width="6"/>`};
+const suitcase=()=>`<rect x="-55" y="-120" width="110" height="115" rx="14" fill="#E76F51" stroke="${NAVY}" stroke-width="6"/>
+  <path d="M-22 -120 v-22 h44 v22" stroke="${NAVY}" stroke-width="8" fill="none"/><rect x="-55" y="-75" width="110" height="12" fill="${NAVY}" opacity=".3"/>
+  <circle cx="-35" cy="0" r="8" fill="${NAVY}"/><circle cx="35" cy="0" r="8" fill="${NAVY}"/>`;
+const bulb=()=>`<circle r="62" fill="${YEL}" opacity=".35"/><circle cy="-6" r="44" fill="${YEL}" stroke="${NAVY}" stroke-width="6"/>
+  <rect x="-20" y="34" width="40" height="30" rx="6" fill="#9aa5b1" stroke="${NAVY}" stroke-width="5"/><path d="M-12 0 l12 14 l12 -14" stroke="${NAVY}" stroke-width="4" fill="none"/>`;
+const car=()=>`<path d="M-110 10 L-100 -30 L-60 -40 L-30 -80 L50 -80 L85 -40 L110 -30 L115 10 Z" fill="${CORAL}" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M-20 -72 L45 -72 L70 -42 L-42 -42Z" fill="${SKY}" stroke="${NAVY}" stroke-width="5"/>
+  <circle cx="-60" cy="12" r="26" fill="${NAVY}"/><circle cx="-60" cy="12" r="10" fill="#ccc"/><circle cx="65" cy="12" r="26" fill="${NAVY}"/><circle cx="65" cy="12" r="10" fill="#ccc"/>`;
+const groceries=()=>`<path d="M-70 -50 L70 -50 L58 70 L-58 70Z" fill="#D4A373" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="-40" y="-120" width="22" height="90" rx="11" fill="#E9C46A" stroke="${NAVY}" stroke-width="5" transform="rotate(-12)"/>
+  <circle cx="20" cy="-62" r="28" fill="${RED}" stroke="${NAVY}" stroke-width="5"/><path d="M20 -90 q6 -14 18 -14" stroke="#2a9d8f" stroke-width="6" fill="none"/>
+  <circle cx="-8" cy="-55" r="20" fill="#90BE6D" stroke="${NAVY}" stroke-width="5"/>`;
+function calendar(c,big,small){return `${card(-170,-170,340,340,WHITE,30)}
+  <rect x="-170" y="-170" width="340" height="90" rx="30" fill="${c}"/><rect x="-170" y="-110" width="340" height="30" fill="${c}"/>
+  <circle cx="-90" cy="-170" r="14" fill="${NAVY}"/><circle cx="90" cy="-170" r="14" fill="${NAVY}"/>
+  ${T(0,70,150,NAVY,big)}${T(0,140,48,NAVY,small,800)}`;}
+const laptop=(screen)=>`<rect x="-230" y="-300" width="460" height="290" rx="20" fill="${NAVY}"/><rect x="-210" y="-280" width="420" height="250" rx="8" fill="#E8F1F2"/>
+  ${screen||''}<path d="M-280 -10 L280 -10 L250 20 L-250 20Z" fill="#9aa5b1" stroke="${NAVY}" stroke-width="5"/>`;
+const book=(c)=>`<rect x="-70" y="-24" width="140" height="48" rx="6" fill="${c}" stroke="${NAVY}" stroke-width="5"/><rect x="-60" y="-12" width="110" height="24" fill="#fff" opacity=".8"/>`;
+const gradCap=()=>`<path d="M-90 0 L0 -40 L90 0 L0 40Z" fill="${NAVY}"/><path d="M-50 18 v30 q50 26 100 0 v-30" fill="${NAVY}"/><path d="M60 8 v55" stroke="${YEL}" stroke-width="6"/><circle cx="60" cy="66" r="9" fill="${YEL}"/>`;
+const college=()=>`<rect x="-260" y="-260" width="520" height="260" fill="#F1FAEE" stroke="${NAVY}" stroke-width="8"/>
+  <path d="M-300 -255 L0 -420 L300 -255Z" fill="${TEAL}" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round"/>
+  ${[-200,-110,110,200].map(x=>`<rect x="${x-22}" y="-240" width="44" height="240" fill="#fff" stroke="${NAVY}" stroke-width="6"/>`).join('')}
+  <rect x="-55" y="-150" width="110" height="150" rx="50" fill="${NAVY}"/><rect x="-200" y="-345" width="400" height="64" rx="12" fill="${NAVY}"/>
+  ${T(0,-300,44,WHITE,'COLLEGE')}<rect x="-320" y="0" width="640" height="24" fill="${NAVY}" rx="6"/>`;
+const pin=()=>`<path d="M0 0 C -60 -70 -60 -150 0 -150 C 60 -150 60 -70 0 0Z" fill="${RED}"/><circle cy="-100" r="22" fill="#fff"/>`;
+const tag=(txt,c=GREEN,size=54)=>{const w=txt.length*size*.62+120;return `<path d="M${-w/2} -50 L${w/2-40} -50 L${w/2} 0 L${w/2-40} 50 L${-w/2} 50Z" fill="${c}" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><circle cx="${-w/2+36}" cy="0" r="12" fill="#fff" stroke="${NAVY}" stroke-width="5"/>${T(20,size*.36,size,WHITE,txt)}`};
+const flame=()=>`<path d="M0 0 C -40 -10 -40 -60 -10 -90 C -10 -60 10 -60 5 -100 C 40 -70 50 -20 0 0Z" fill="#FF7B00"/><path d="M0 -6 C -18 -12 -18 -40 0 -56 C 18 -36 18 -12 0 -6Z" fill="${YEL}"/>`;
+const hourglass=()=>`<rect x="-90" y="-150" width="180" height="22" rx="8" fill="${NAVY}"/><rect x="-90" y="128" width="180" height="22" rx="8" fill="${NAVY}"/>
+  <path d="M-70 -128 L70 -128 Q70 -40 10 0 Q70 40 70 128 L-70 128 Q-70 40 -10 0 Q-70 -40 -70 -128Z" fill="#E8F1F2" stroke="${NAVY}" stroke-width="6"/>
+  <path d="M-48 -90 L48 -90 Q40 -40 0 -14 Q-40 -40 -48 -90Z" fill="${GOLD}"/><path d="M-55 120 Q0 50 55 120Z" fill="${GOLD}"/>`;
+const hospital=()=>`<rect x="-230" y="-380" width="460" height="380" fill="#fff" stroke="${NAVY}" stroke-width="8"/>
+  <rect x="-90" y="-470" width="180" height="100" fill="#fff" stroke="${NAVY}" stroke-width="8"/>
+  <path d="M-18 -455 h36 v24 h24 v36 h-24 v24 h-36 v-24 h-24 v-36 h24z" fill="${RED}"/>
+  ${[-160,-60,40,140].map(x=>[-320,-220].map(y=>`<rect x="${x}" y="${y}" width="60" height="60" fill="${SKY}" stroke="${NAVY}" stroke-width="5"/>`).join('')).join('')}
+  <rect x="-60" y="-120" width="120" height="120" fill="${TEAL}" stroke="${NAVY}" stroke-width="6"/>`;
+const shield=(c=GREEN,inner='')=>`<path d="M0 -130 L110 -90 Q110 60 0 130 Q-110 60 -110 -90Z" fill="${c}" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round"/>${inner}`;
+const lock=()=>`<path d="M-45 -30 v-35 a45 45 0 0 1 90 0 v35" stroke="${NAVY}" stroke-width="18" fill="none"/><rect x="-75" y="-35" width="150" height="120" rx="20" fill="${YEL}" stroke="${NAVY}" stroke-width="7"/><circle cy="15" r="14" fill="${NAVY}"/><rect x="-6" y="15" width="12" height="35" fill="${NAVY}"/>`;
+const pen=()=>`<rect x="-14" y="-140" width="28" height="160" rx="6" fill="${NAVY}"/><path d="M-14 20 L0 60 L14 20Z" fill="${YEL}"/><rect x="-14" y="-140" width="28" height="30" fill="${CORAL}"/>`;
+const umbrella=()=>`<path d="M-330 0 Q-330 -230 0 -240 Q330 -230 330 0 Q275 -40 220 0 Q165 -40 110 0 Q55 -40 0 0 Q-55 -40 -110 0 Q-165 -40 -220 0 Q-275 -40 -330 0Z" fill="${TEAL}" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M0 -240 V-270" stroke="${NAVY}" stroke-width="10"/><path d="M-110 0 Q0 -200 0 -240 Q0 -200 110 0" fill="none" stroke="${NAVY}" stroke-width="4" opacity=".4"/>`;
+const doc=(w=560,h=700)=>`${card(-w/2,-h/2,w,h,WHITE,28)}<rect x="${-w/2}" y="${-h/2}" width="${w}" height="110" rx="28" fill="${NAVY}"/><rect x="${-w/2}" y="${-h/2+60}" width="${w}" height="50" fill="${NAVY}"/>`;
+const bell=()=>`<path d="M-60 40 Q-60 -70 0 -75 Q60 -70 60 40 L75 55 L-75 55Z" fill="${YEL}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/><circle cy="70" r="16" fill="${NAVY}"/><circle cy="-80" r="10" fill="${NAVY}"/>`;
+const cursor=()=>`<path d="M0 0 L0 90 L24 68 L42 108 L58 100 L40 62 L72 60Z" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/>`;
+const cig=()=>`<rect x="-80" y="-14" width="160" height="28" rx="6" fill="#fff" stroke="${NAVY}" stroke-width="5"/><rect x="40" y="-14" width="40" height="28" fill="#E76F51"/>`;
+
+/* ================= numbered title card ================= */
+function numberCard(n,word,sub,c,cue){
+  return `
+  ${A('spin',0,`<g opacity=".18">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<rect x="-30" y="-900" width="60" height="900" fill="#fff" transform="rotate(${i*30})"/>`).join('')}</g>`,'transform-origin:540px 470px;transform-box:view-box')}
+  ${P(540,470,1,A('pop',.05,`<circle r="240" fill="#fff"/><circle r="240" fill="none" stroke="${NAVY}" stroke-width="14"/>${T(0,115,330,c,n)}`))}
+  ${A('fadeUp',.3,T(540,880,120,WHITE,word))}
+  ${A('fadeUp',.5,T(540,980,56,NAVY,sub,800))}
+  ${sparkle(170,240,.4,40,'#fff')}${sparkle(900,300,.55,34,YEL)}${sparkle(880,760,.7,28,'#fff')}${sparkle(200,720,.6,30,YEL)}`;
+}
+
+/* ================= SCENES =================
+   Each scene: bg, chip, cues (spoken text), art(c, at) where c[i] = cue start (s, scene-local)
+   and at(i, word) = when that word is reached inside cue i.                                     */
+const SCENES=[
+ {bg:CREAM, chip:'', cues:["Here are three things a woman should do", "if she depends completely on her husband."],
+  art:(c,at)=>`
+   ${P(540,150,1,A('pop',.1,T(0,0,170,CORAL,'3 THINGS')))}
+   ${A('fadeUp',.45,T(540,240,54,NAVY,'every woman should do',800))}
+   ${shadow(540,1030,460,26)}
+   ${P(420,1030,1.05,A('fadeUp',.2,A('bob',.8,woman({dress:PURPLE}))))}
+   ${P(215,1030,.95,A('pop',.6,kid({color:YEL})))}
+   ${P(610,1030,.85,A('pop',.75,kid({color:TEAL,girl:false,hair:HAIR})))}
+   ${P(880,1030,1,A('inR',c[1],A('bob',c[1]+.7,man({}))))}
+   ${P(650,430,1,A('pop',at(1,'depends'),`<path d="M-120 -70 Q-120 -130 0 -130 Q120 -130 120 -70 Q120 -10 20 -10 L-20 30 L-10 -10 Q-120 -10 -120 -70Z" fill="#fff" stroke="${NAVY}" stroke-width="6"/>${P(-40,-70,.9,coin(36))}${T(40,-45,80,CORAL,'?')}`))}
+  `},
+ {bg:'#FFE8D6', chip:'', cues:["Especially if you have kids", "and nowhere else to go."],
+  art:(c,at)=>`
+   ${P(540,560,1.25,A('pop',.1,house(CORAL)))}
+   ${P(540,350,1,A('drop',c[1]+.2,A('wobble',c[1]+1,`<circle r="80" fill="${CORAL}" stroke="${NAVY}" stroke-width="7"/>${T(0,42,120,WHITE,'?')}`)))}
+   ${P(250,300,1,A('pop',c[1]+.6,A('float',c[1]+1,qmark(110,NAVY))))}${P(830,290,1,A('pop',c[1]+.8,A('float',c[1]+1.2,qmark(90,NAVY))))}
+   ${shadow(540,1050,420,24)}
+   ${P(540,1050,.95,A('fadeUp',.3,woman({dress:'#E07A5F'})))}
+   ${P(330,1050,.9,A('pop',at(0,'kids'),kid({color:YEL})))}
+   ${P(760,1050,.85,A('pop',at(0,'kids')+.15,kid({color:TEAL,girl:false,hair:HAIR})))}
+   ${P(900,1050,.9,A('pop',at(1,'go.'),suitcase()))}
+  `},
+ {bg:CORAL, chip:'TIP 1 OF 3', cues:["First."], art:()=>numberCard('1','FIRST','Emergency fund',CORAL)},
+ {bg:'#E8F6EF', chip:'TIP 1 OF 3', cues:["Save at least", "three months of living expenses."],
+  art:(c,at)=>{
+   const coins=[[-80,250],[0,250],[80,250],[-40,200],[40,200],[-80,150],[0,150],[80,150],[-40,100],[40,100],[0,50]];
+   return `
+   ${P(540,140,1,A('pop',at(0,'least'),pill(0,0,380,96,CORAL,'AT LEAST',52)))}
+   ${P(540,560,1,`
+     ${coins.map((p,i)=>P(p[0],p[1],1,A('fall',.25+i*.18,coin(42)))).join('')}
+     <path d="M-170 -170 L-170 300 Q-170 340 -130 340 L130 340 Q170 340 170 300 L170 -170" fill="${SKY}" fill-opacity=".28" stroke="${NAVY}" stroke-width="10" stroke-linejoin="round"/>
+     <rect x="-190" y="-215" width="380" height="55" rx="14" fill="${TEAL}" stroke="${NAVY}" stroke-width="8"/>
+     <path d="M-130 -130 L-130 250" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+   `)}
+   ${P(540,600,1,A('pop',c[1],`<rect x="-200" y="-55" width="400" height="110" rx="20" fill="#fff" stroke="${NAVY}" stroke-width="7"/>${T(0,24,64,NAVY,'3 MONTHS')}`))}
+   ${shadow(870,1040,110,16)}
+   ${P(870,1040,.82,A('inR',.2,narrator({left:'hip',right:'wave'})))}
+   ${sparkle(300,380,1.6,30)}${sparkle(790,330,1.9,24)}
+  `}},
+ {bg:'#FDF0D5', chip:'TIP 1 OF 3', cues:["Mortgage or rent, food, utilities, car."],
+  art:(c,at)=>{
+   const tiles=[[110,120,'Mortgage / rent',P(0,40,.75,house(CORAL)),at(0,'Mortgage')],
+                [570,120,'Food',P(0,-20,1.1,groceries()),at(0,'food,')],
+                [110,560,'Utilities',P(0,-30,1.1,bulb()),at(0,'utilities,')],
+                [570,560,'Car',P(0,-10,1.1,car()),at(0,'car.')]];
+   return tiles.map(([x,y,l,icon,d])=>P(x+200,y+190,1,A('pop',d,`${card(-200,-190,400,380)}${P(0,-20,1,icon)}${T(0,140,46,NAVY,l,800)}`))).join('')
+    + P(540,1040,1,A('fadeUp',at(0,'car.')+.3,pill(0,0,560,90,NAVY,'× 3 months',54)));
+  }},
+ {bg:'#EAF4F4', chip:'TIP 1 OF 3', cues:["Why?", "If he leaves or something happens to him,"],
+  art:(c,at)=>`
+   ${P(300,380,1,A('pop',.1,A('wobble',.6,`<circle r="90" fill="${YEL}" stroke="${NAVY}" stroke-width="7"/>${T(0,48,130,NAVY,'?')}`)))}
+   ${shadow(300,1050,140,20)}${shadow(760,1050,140,20)}
+   ${P(300,1050,1,A('fadeUp',.1,woman({dress:PURPLE,left:'hip'})))}
+   ${P(760,1050,1,A('outR',at(1,'leaves'),A('bob',0,man({right:'hold'})+P(95,-260,.9,suitcase()))))}
+   ${P(760,600,1,A('pop',at(1,'happens'),A('pulse',at(1,'happens')+.5,`<path d="M0 -140 L150 120 L-150 120Z" fill="${YEL}" stroke="${NAVY}" stroke-width="10" stroke-linejoin="round"/>${T(0,95,170,NAVY,'!')}`)))}
+  `},
+ {bg:'#EAF4F4', chip:'TIP 1 OF 3', cues:["you'll have three months", "to get back on your feet.", "Not three days."],
+  art:(c,at)=>`
+   ${P(290,330,1,A('pop',.1,calendar(GREEN,'3','MONTHS')))}
+   ${P(420,180,1,A('pop',at(1,'get'),check(GREEN,52)))}
+   ${P(790,330,1,A('pop',c[2],calendar(RED,'3','DAYS')))}
+   ${P(920,180,1,A('stamp',c[2]+.4,cross(RED,52)))}
+   ${P(540,330,1,A('pop',c[2]+.1,`<circle r="50" fill="${NAVY}"/>${T(0,17,46,WHITE,'VS')}`))}
+   ${shadow(540,1060,140,20)}
+   ${P(540,1060,.95,A('fadeUp',c[1],A('bob',c[1]+.6,woman({dress:GREEN,left:'cheer',right:'up'}))))}
+   ${sparkle(380,640,c[1]+.4,30)}${sparkle(700,600,c[1]+.6,26)}
+  `},
+ {bg:TEAL, chip:'TIP 2 OF 3', cues:["Second."], art:()=>numberCard('2','SECOND','Education & career',TEAL)},
+ {bg:'#F1F7FF', chip:'TIP 2 OF 3', cues:["This semester, sign up", "for at least one class."],
+  art:(c,at)=>`
+   ${P(540,130,1,A('pop',.1,pill(0,0,520,100,NAVY,'THIS SEMESTER',56)))}
+   ${shadow(540,1060,180,22)}
+   ${P(540,1060,1.25,A('fadeUp',.2,woman({dress:'#4D96FF',talk:false,left:'hold'}) + P(-10,-235,1,book(CORAL)+P(5,-48,1,book(YEL)))))}
+   ${P(540,1060,1.25,P(0,-505,1,A('drop',at(1,'class.'),gradCap())))}
+   ${P(840,420,1,A('pop',at(1,'one'),`<circle r="110" fill="${CORAL}" stroke="${NAVY}" stroke-width="7"/>${T(0,20,96,WHITE,'1')}${T(0,70,34,WHITE,'CLASS',800)}`))}
+   ${sparkle(220,400,at(1,'class.')+.5,34)}${sparkle(260,620,at(1,'class.')+.7,24)}
+  `},
+ {bg:'#F1F7FF', chip:'TIP 2 OF 3', cues:["Where? Your local community college.", "It's affordable."],
+  art:(c,at)=>`
+   ${P(540,880,1.15,A('fadeUp',.2,college()))}
+   ${P(540,300,1,A('drop',at(0,'local'),A('float',at(0,'local')+.8,pin())))}
+   ${P(810,1010,1,A('pop',c[1],A('wobble',c[1]+.6,tag('$ affordable',GREEN,50))))}
+   ${P(200,1020,.75,A('inL',.3,narrator({right:'out'})))}
+  `},
+ {bg:'#FFF1E6', chip:'TIP 2 OF 3', cues:["Or take it online, from home."],
+  art:(c,at)=>`
+   ${P(540,470,1,A('fade',0,`<path d="M-460 -260 L0 -470 L460 -260" fill="none" stroke="${CORAL}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>`))}
+   ${P(540,1030,1,A('fadeUp',.1,woman({dress:PURPLE,talk:false})))}
+   <rect x="120" y="830" width="840" height="40" rx="12" fill="#B08968"/><rect x="170" y="870" width="30" height="200" fill="#9c6644"/><rect x="880" y="870" width="30" height="200" fill="#9c6644"/>
+   ${P(540,830,.9,A('pop',.4,laptop(`<rect x="-180" y="-250" width="360" height="190" rx="10" fill="${TEAL}"/><path d="M-22 -195 L30 -155 L-22 -115Z" fill="#fff"/>${T(0,-45,40,NAVY,'ONLINE CLASS',900)}`)))}
+   ${P(840,820,1,A('pop',.7,`<rect x="-36" y="-70" width="72" height="70" rx="10" fill="#fff" stroke="${NAVY}" stroke-width="6"/><path d="M36 -55 q30 0 30 22 q0 22 -30 22" stroke="${NAVY}" stroke-width="6" fill="none"/>`+A('float',1,`<path d="M-10 -90 q-12 -20 0 -40 M12 -90 q-12 -20 0 -40" stroke="#bbb" stroke-width="6" fill="none" stroke-linecap="round"/>`)))}
+   ${P(540,200,1,A('pop',at(0,'home.'),pill(0,0,420,96,NAVY,'FROM HOME',54)))}
+  `},
+ {bg:'#F0FFF4', chip:'TIP 2 OF 3', cues:["Where do you start?", "With classes that don't expire.", "Math, English, art."],
+  art:(c,at)=>{
+   const cards=[[200,'Math',`${T(0,30,110,CORAL,'÷')}${T(-70,-50,60,TEAL,'+')}${T(70,80,60,PURPLE,'×')}`,at(2,'Math,')],
+                [540,'English',`${T(0,30,100,'#4D96FF','ABC')}`,at(2,'English,')],
+                [880,'Art',`<path d="M0 -80 C 90 -80 110 0 70 30 C 40 50 60 80 20 80 C -80 80 -100 -80 0 -80Z" fill="#E9C46A" stroke="${NAVY}" stroke-width="6"/>${[[-40,-30,RED],[0,-50,TEAL],[40,-25,PURPLE],[-40,25,GREEN]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="15" fill="${f}"/>`).join('')}`,at(2,'art.')]];
+   return `
+   ${P(540,110,1,A('pop',.1,T(0,30,90,NAVY,'WHERE TO START?')))}
+   ${P(540,270,1,A('pop',c[1],pill(0,0,720,110,GREEN,'✓ NEVER EXPIRE',62)))}
+   ${cards.map(([x,l,ic,d])=>P(x,640,1,A('pop',d,`${card(-150,-210,300,420)}${P(0,-40,1,ic)}${T(0,150,40,NAVY,l,800)}`+P(105,-180,1,A('pop',d+.35,check(GREEN,34)))))).join('')}
+   ${P(540,1000,.95,A('fadeUp',c[2]+.2,`<path d="M-380 0 h760" stroke="${NAVY}" stroke-width="8" stroke-dasharray="20 18" stroke-linecap="round"/>`+T(0,70,44,NAVY,'start with the basics',700)))}
+  `}},
+ {bg:'#FFF5F5', chip:'TIP 2 OF 3', cues:["Save biology and chemistry for last.", "For medical programs,", "they often expire after five years."],
+  art:(c,at)=>{
+   const leaf=`<path d="M-60 60 C -60 -40 20 -90 80 -80 C 90 -10 40 70 -60 60Z" fill="${GREEN}" stroke="${NAVY}" stroke-width="6"/><path d="M-60 60 Q 0 0 60 -60" stroke="${NAVY}" stroke-width="5" fill="none"/>`;
+   const flask=`<path d="M-25 -90 h50 v60 l55 100 q10 25 -15 25 h-130 q-25 0 -15 -25 l55 -100z" fill="#fff" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/><path d="M-62 40 h124 l14 25 q6 20 -12 20 h-128 q-18 0 -12 -20z" fill="${PURPLE}"/><circle cx="-10" cy="10" r="8" fill="${PURPLE}"/><circle cx="12" cy="-12" r="6" fill="${PURPLE}"/>`;
+   const fl=at(2,'expire');
+   return `
+   ${P(300,330,1,A('pop',at(0,'biology'),`${card(-170,-200,340,400)}${P(0,-30,1.1,leaf)}${T(0,150,46,NAVY,'Biology',800)}`+P(0,-200,1.1,A('pop',fl,A('wobble',fl+.4,flame())))))}
+   ${P(780,330,1,A('pop',at(0,'chemistry'),`${card(-170,-200,340,400)}${P(0,-30,1.1,flask)}${T(0,150,46,NAVY,'Chemistry',800)}`+P(0,-200,1.1,A('pop',fl+.15,A('wobble',fl+.5,flame())))))}
+   ${P(540,620,1,A('pop',at(0,'last.'),pill(0,0,520,96,NAVY,'→ AT THE END',54)))}
+   ${P(280,880,.95,A('pop',c[1],`<rect x="-130" y="-130" width="260" height="260" rx="40" fill="#fff" stroke="${NAVY}" stroke-width="7"/><path d="M-30 -80 h60 v50 h50 v60 h-50 v50 h-60 v-50 h-50 v-60 h50z" fill="${RED}"/>`))}
+   ${P(700,900,1,A('pop',at(2,'five'),hourglass()))}
+   ${P(890,800,1,A('pop',at(2,'five')+.2,`<circle r="85" fill="${CORAL}" stroke="${NAVY}" stroke-width="6"/>${T(0,8,62,WHITE,'5')}${T(0,52,32,WHITE,'YEARS',800)}`))}
+  `}},
+ {bg:'#EAFBF7', chip:'TIP 2 OF 3', cues:["Choose a career in healthcare.", "It's always needed."],
+  art:(c,at)=>`
+   ${P(540,820,1.15,A('fadeUp',.1,hospital()))}
+   <g transform="translate(0 940)">${A('',0,`<path class="a draw" style="--d:${c[1].toFixed(2)}s" pathLength="1" d="M40 0 H330 L380 -90 L430 90 L480 -160 L540 120 L590 -40 L620 0 H1040" stroke="${RED}" stroke-width="14" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`)}</g>
+   ${P(540,150,1,A('pop',c[1]+.2,A('pulse',c[1]+.8,pill(0,0,620,110,CORAL,'ALWAYS NEEDED',60))))}
+   ${P(150,330,1,A('pop',.6,A('pulse',1.2,heart(1.4,RED))))}${P(940,340,1,A('pop',.8,A('pulse',1.4,heart(1.1,CORAL))))}
+  `},
+ {bg:'#E6FFFA', chip:'TIP 2 OF 3', cues:["I've been a nurse for twenty years.", "No one can take your profession away."],
+  art:(c,at)=>`
+   ${A('spin',0,`<g opacity=".12">${[...Array(12)].map((_,i)=>`<rect x="-28" y="-900" width="56" height="900" fill="${TEAL}" transform="rotate(${i*30})"/>`).join('')}</g>`,'transform-origin:540px 600px;transform-box:view-box')}
+   ${shadow(470,1080,200,26)}
+   ${P(470,1080,1.55,A('fadeUp',.1,A('bob',.6,narrator({left:'hip',right:'wave'}))))}
+   ${P(840,330,1,A('pop',at(0,'twenty'),A('wobble',at(0,'twenty')+.6,`${star(150,YEL)}${T(0,8,70,NAVY,'20')}${T(0,54,32,NAVY,'YEARS',900)}`)))}
+   ${P(850,780,1,A('pop',c[1]+.2,shield(GREEN,P(0,-6,.7,lock()))))}
+   ${P(540,200,1,A('fadeUp',c[1]+.5,''))}
+  `},
+ {bg:PURPLE, chip:'TIP 3 OF 3', cues:["Third."], art:()=>numberCard('3','THIRD','Life insurance',PURPLE)},
+ {bg:'#F3EFFF', chip:'TIP 3 OF 3', cues:["Almost nobody talks about this."],
+  art:(c,at)=>`
+   ${shadow(420,1060,180,24)}
+   ${P(420,1060,1.45,A('fadeUp',.1,woman({nurse:true,right:'shh'})))}
+   ${P(790,360,1,A('pop',.4,`<path d="M-190 -100 Q-190 -170 -120 -170 L120 -170 Q190 -170 190 -100 L190 20 Q190 90 120 90 L-20 90 L-90 150 L-80 90 L-120 90 Q-190 90 -190 20Z" fill="#fff" stroke="${NAVY}" stroke-width="7"/>${T(0,-20,96,PURPLE,'Shhh…')}`))}
+   ${P(800,700,1,A('pop',at(0,'nobody'),pill(0,0,420,100,NAVY,'SECRET',56)))}
+  `},
+ {bg:'#F3EFFF', chip:'TIP 3 OF 3', cues:["Together, get life insurance", "on your husband."],
+  art:(c,at)=>`
+   ${P(540,140,1,A('pop',c[1],pill(0,0,700,110,PURPLE,'LIFE INSURANCE',60)))}
+   ${shadow(540,1060,420,24)}
+   ${P(260,1060,1.05,A('inL',.1,man({right:'out',talk:false})))}
+   ${P(820,1060,1.05,A('inR',.1,woman({dress:CORAL,left:'out'})))}
+   ${P(540,620,1,A('pop',.5,`${card(-150,-200,300,400)}${[-120,-70,-20].map(y=>`<rect x="-100" y="${y}" width="200" height="16" rx="8" fill="#ddd"/>`).join('')}`))}
+   <path class="a draw" style="--d:${(at(0,'Together,')).toFixed(2)}s" pathLength="1" d="M440 720 q20 -40 40 0 q20 40 40 -10 q15 -30 35 5 q20 30 45 -15" stroke="${NAVY}" stroke-width="7" fill="none" stroke-linecap="round"/>
+   ${P(670,690,.6,A('pop',at(0,'Together,'),pen(),'transform:rotate(30deg)'))}
+   ${P(540,330,1,A('pop',at(1,'husband.'),A('pulse',at(1,'husband.')+.5,heart(1.2,CORAL))))}
+  `},
+ {bg:'#FFF8E1', chip:'TIP 3 OF 3', cues:["But you must be the owner.", "Not just the beneficiary.", "The owner."],
+  art:(c,at)=>{
+   const row=(y,label,val,hl)=>`<rect x="-250" y="${y-50}" width="500" height="100" rx="18" fill="${hl?'#FFF3C4':'#F4F6F8'}" ${hl?`stroke="${GOLD}" stroke-width="6"`:''}/>${T(-225,y-8,30,'#667',label,700,'start')}${T(-225,y+34,44,NAVY,val,900,'start')}`;
+   return `
+   ${P(540,560,1.05,A('pop',.05,`${doc(580,780)}${T(0,-340,38,WHITE,'LIFE INSURANCE')}${T(0,-300,30,YEL,'POLICY',800)}
+     ${row(-150,'Insured','Husband',false)}
+     ${A('fadeUp',c[1],row(-20,'Beneficiary','You',false)+P(195,-20,1,A('pop',c[1]+.3,check(GREEN,32))))}
+     ${A('fadeUp',at(0,'must'),row(110,'Owner','YOU',true)+P(195,110,1,A('pop',at(0,'owner.'),check(GREEN,32))))}
+     <rect x="-200" y="230" width="220" height="10" rx="5" fill="#ddd"/><rect x="-200" y="260" width="160" height="10" rx="5" fill="#ddd"/>`))}
+   ${P(700,880,1,A('stamp',c[2],`<g transform="rotate(-14)"><rect x="-250" y="-70" width="500" height="140" rx="20" fill="none" stroke="${RED}" stroke-width="12"/>${T(0,28,76,RED,'OWNER')}</g>`))}
+   ${sparkle(170,240,c[2]+.3,34)}${sparkle(930,250,c[2]+.45,28)}
+  `}},
+ {bg:'#E8F4FD', chip:'TIP 3 OF 3', cues:["Why? If he dies,", "the money comes to you.", "You can pay for the house", "and raise your kids."],
+  art:(c,at)=>{
+   const coins=[[220,-40],[400,-80],[640,-60],[860,-30],[320,40],[760,30]];
+   return `
+   ${P(540,410,1.05,A('drop',.1,umbrella()))}
+   ${coins.map(([x,y],i)=>P(x,y+120,1,A('fall',c[1]+i*.12,coin(36)))).join('')}
+   ${P(840,980,.85,A('pop',c[2],house(CORAL,280)))}
+   ${shadow(440,1060,320,22)}
+   ${P(420,1060,1.05,A('fadeUp',.3,woman({dress:PURPLE,left:'hold',right:'hold'})))}
+   ${P(240,1060,.85,A('pop',c[3],kid({color:YEL})))}
+   ${P(600,1060,.8,A('pop',c[3]+.15,kid({color:TEAL,girl:false,hair:HAIR})))}
+   ${P(430,560,1,A('pop',at(1,'you.'),A('float',at(1,'you.')+.5,`<circle r="70" fill="${GREEN}" stroke="${NAVY}" stroke-width="6"/>${T(0,28,80,WHITE,'$')}`)))}
+  `}},
+ {bg:'#FFF0F0', chip:'TIP 3 OF 3', cues:["And if he leaves?", "He can't cancel the policy", "or take you off it.", "Because it's yours."],
+  art:(c,at)=>`
+   ${P(640,560,1,A('pop',.1,`${doc(440,600)}${T(0,-228,40,WHITE,'POLICY')}${[-120,-60,0,60].map(y=>`<rect x="-170" y="${y}" width="${y%120?260:340}" height="22" rx="11" fill="#ddd"/>`).join('')}${T(-170,125,46,NAVY,'Owner: YOU',900,'start')}`))}
+   ${shadow(230,1070,150,20)}
+   ${P(230,1070,1,A('inL',c[0]+.2,A('shake',c[1]+.2,man({right:'up',talk:false})+P(50,-490,.7,pen()))))}
+   ${P(380,350,1,A('pop',at(1,'cancel'),cross(RED,60)))}
+   ${P(330,560,1,A('pop',at(2,'take'),cross(RED,48)))}
+   ${P(640,900,1.05,A('drop',c[3],lock()))}
+   ${P(640,1045,1,A('pop',at(3,'yours.'),A('pulse',at(3,'yours.')+.5,pill(0,0,360,96,GREEN,'YOURS',58))))}
+  `},
+ {bg:'#F0FFF4', chip:'TIP 3 OF 3', cues:["And if something happens to him later,", "there's no more child support.", "But the insurance stays."],
+  art:(c,at)=>`
+   ${P(290,520,1,A('pop',.1,A('dim',c[1]+.2,`${card(-210,-280,420,560)}${P(0,-60,1.3,coin(70))}${T(0,150,52,NAVY,'Child support',900)}`)))}
+   ${P(290,520,1,A('stamp',at(1,'no'),cross(RED,90)))}
+   ${P(790,520,1,A('pop',c[2],A('pulse',c[2]+.5,`${card(-210,-280,420,560,WHITE)}${P(0,-60,.95,shield(GREEN,T(0,30,90,WHITE,'$')))}${T(0,150,52,NAVY,'Insurance',900)}`)))}
+   ${P(790,880,1,A('pop',at(2,'stays.'),pill(0,0,420,96,GREEN,'STAYS ✓',52)))}
+   ${sparkle(980,240,c[2]+.5,30)}${sparkle(600,250,c[2]+.7,24)}
+  `},
+ {bg:'#FFFBEA', chip:'TIP 3 OF 3', cues:["How much does it cost?", "For a healthy, non-smoking man of forty,", "a one million dollar policy for twenty years", "usually costs fifty to a hundred dollars a month."],
+  art:(c,at)=>`
+   ${P(540,100,1,A('pop',.1,T(0,30,92,NAVY,'HOW MUCH?')))}
+   ${P(170,340,.42,A('pop',c[1],man({talk:false})))}
+   ${P(500,215,1,A('pop',at(1,'healthy,'),pill(0,0,290,80,GREEN,'♥ healthy',44)))}
+   ${P(500,315,1,A('pop',at(1,'non-smoking'),pill(0,0,290,80,NAVY,'non-smoker',44)+P(-200,0,.55,cig()+`<path d="M-90 -50 L90 50" stroke="${RED}" stroke-width="14" stroke-linecap="round"/>`)))}
+   ${P(850,265,1,A('pop',at(1,'forty,'),`<circle r="95" fill="${CORAL}" stroke="${NAVY}" stroke-width="6"/>${T(0,10,78,WHITE,'40')}${T(0,52,32,WHITE,'YEARS',800)}`))}
+   ${P(330,560,1,A('pop',at(2,'million'),`${card(-240,-100,480,200,WHITE,30)}${T(0,-30,34,'#667','coverage',700)}${T(0,45,70,NAVY,'$1,000,000')}`))}
+   ${P(800,560,1,A('pop',at(2,'twenty'),`${card(-180,-100,360,200,WHITE,30)}${T(0,-30,34,'#667','term',700)}${T(0,45,70,NAVY,'20 years')}`))}
+   ${P(540,850,1,A('pop',c[3],A('pulse',at(3,'month.')+.2,`<rect x="-400" y="-130" width="800" height="260" rx="50" fill="${GREEN}" stroke="${NAVY}" stroke-width="10"/>${T(0,10,120,WHITE,'$50–100')}${T(0,82,50,WHITE,'per month',800)}`)))}
+   ${A('fade',c[3]+.6,T(540,1060,26,'#667','*estimate; actual price depends on health, age and insurer',500))}
+  `},
+ {bg:'#FFF0F3', chip:'', cues:["This isn't about distrust.", "It's about your kids."],
+  art:(c,at)=>`
+   ${P(540,170,1,A('pop',.1,T(0,30,74,'#999','NOT ABOUT DISTRUST')+`<path class="a draw" style="--d:${(c[0]+.9).toFixed(2)}s" pathLength="1" d="M-370 8 H370" stroke="${RED}" stroke-width="12" stroke-linecap="round"/>`))}
+   ${P(540,640,1,A('pop',c[1],A('pulse',c[1]+.5,heart(6.2,CORAL))))}
+   ${P(540,700,1,P(-110,0,.95,A('pop',c[1]+.3,kid({color:YEL})))+P(110,0,.9,A('pop',c[1]+.45,kid({color:TEAL,girl:false,hair:HAIR}))))}
+   ${P(540,960,1,A('fadeUp',at(1,'kids.'),T(0,30,96,NAVY,'ABOUT THE KIDS')))}
+   ${sparkle(150,420,c[1]+.6,34,CORAL)}${sparkle(930,450,c[1]+.8,30,CORAL)}${sparkle(880,860,c[1]+1,24,YEL)}
+  `},
+ {bg:CREAM, chip:'', cues:["Follow me.", "I help women protect themselves."],
+  art:(c,at)=>`
+   ${shadow(300,1070,180,24)}
+   ${P(300,1070,1.4,A('inL',.05,A('bob',.7,narrator({left:'hip',right:'wave'}))))}
+   ${P(760,380,1,A('pop',.2,`<rect x="-250" y="-80" width="500" height="160" rx="80" fill="${RED}"/>${T(0,22,58,WHITE,'FOLLOW')}`))}
+   ${P(760,380,1,A('pop',.95,`<rect x="-250" y="-80" width="500" height="160" rx="80" fill="${NAVY}"/>${T(0,22,58,WHITE,'✓ FOLLOWING')}`))}
+   ${P(860,420,1,A('inR',.3,cursor()))}
+   ${P(800,640,1,A('pop',1.2,A('shake',1.6,bell())))}
+   ${P(760,860,1,A('pop',c[1]+.2,shield(TEAL,P(0,30,1,heart(1.1,WHITE)))))}
+   ${P(540,1180,1,'')}
+  `},
+];
+
+/* ================= timeline =================
+   If voice.js is loaded it sets window.VOICE = {words:[start seconds for every caption word, in order], end}
+   and captions/scenes follow the real voiceover. Otherwise timing is estimated from text length. */
+const CPS=15.5, GAP=0.38, MIN=0.9, LEAD=0.3, TAIL=1.8;
+const VOICE=window.VOICE||null;
+let t=LEAD, wi=0;
+const CUES=[];
+SCENES.forEach((s,si)=>{ s.c=[]; s.words=[];
+  s.cues.forEach(txt=>{
+    const words=txt.split(/\s+/); let start,wt;
+    if(VOICE){ const abs=words.map((_,k)=>VOICE.words[wi+k]); wi+=words.length; start=Math.max(0,abs[0]-0.08); wt=abs.map(a=>a-start); }
+    else { const dur=Math.max(MIN,txt.length/CPS+GAP); let acc=0; start=t;
+      wt=words.map(w=>{const st=acc/txt.length*(dur-GAP);acc+=w.length+1;return st}); t+=dur; }
+    CUES.push({txt,start,words,wt,scene:si});
+  });
+});
+CUES.forEach((c,i)=>{ c.dur=(i+1<CUES.length?CUES[i+1].start:(VOICE?VOICE.end:t))-c.start; });
+SCENES.forEach((s,si)=>{
+  const mine=CUES.filter(c=>c.scene===si);
+  s.start=si===0?0:mine[0].start; s.end=mine[mine.length-1].start+mine[mine.length-1].dur;
+  mine.forEach(c=>{s.c.push(c.start-s.start); s.words.push({words:c.words,wt:c.wt});});
+});
+SCENES.forEach((s,i)=>{ if(i+1<SCENES.length) s.end=SCENES[i+1].start; });
+SCENES[SCENES.length-1].end+=TAIL;
+const TOTAL=SCENES[SCENES.length-1].end;
+SCENES.forEach(s=>{
+  s.at=(i,word)=>{const W=s.words[i];const k=W.words.findIndex(w=>w===word||w.replace(/[.,?!]/g,'')===word.replace(/[.,?!]/g,''));
+    if(k<0){console.warn('word not found',word);return s.c[i]}return s.c[i]+W.wt[k]};
+});
+
+/* ================= player ================= */
+const stage=document.getElementById('stage'), art=document.getElementById('art'), capBox=document.getElementById('capBox'),
+      chip=document.getElementById('chip'), barFill=document.getElementById('barFill');
+let curScene=-1, curCue=-1;
+function easeOutBack(x){const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
+function seek(time){
+  time=Math.max(0,Math.min(TOTAL-0.001,time));
+  let si=SCENES.findIndex(s=>time>=s.start&&time<s.end); if(si<0)si=SCENES.length-1;
+  const s=SCENES[si];
+  if(si!==curScene){
+    curScene=si;
+    stage.style.background=s.bg;
+    art.innerHTML=`<svg viewBox="0 0 1080 1100" xmlns="http://www.w3.org/2000/svg"><g class="sceneIn">${s.art(s.c,s.at)}</g></svg>`;
+    chip.textContent=s.chip; chip.style.opacity=s.chip?1:0;
+    const dark=[CORAL,TEAL,PURPLE].includes(s.bg);
+    chip.style.background=dark?'#fff':NAVY; chip.style.color=dark?NAVY:'#fff';
+    barFill.style.background=dark?'#fff':NAVY;
+  }
+  const local=(time-s.start)*1000;
+  for(const an of document.getAnimations()){ if(an.effect&&an.effect.target&&art.contains(an.effect.target)){an.pause();an.currentTime=local;} }
+  // captions
+  let ci=-1; for(let i=0;i<CUES.length;i++){ if(time>=CUES[i].start) ci=i; else break; }
+  const cue=CUES[ci];
+  if(ci!==curCue){
+    curCue=ci;
+    capBox.innerHTML=cue?cue.words.map(w=>`<span class="w">${w}</span>`).join(''):'';
+  }
+  if(cue){
+    const lt=time-cue.start;
+    const spans=capBox.children;
+    for(let k=0;k<spans.length;k++){
+      const on=lt>=cue.wt[k] && (k===spans.length-1 || lt<cue.wt[k+1]);
+      spans[k].className='w'+(on?' on':(lt<cue.wt[k]?' off':''));
+    }
+    const p=Math.min(1,lt/0.22); capBox.style.transform=`scale(${(0.85+0.15*easeOutBack(p)).toFixed(4)})`;
+    capBox.style.opacity=Math.min(1,lt/0.12);
+  }
+  barFill.style.width=(time/TOTAL*100).toFixed(2)+'%';
+  return time;
+}
+window.seek=seek; window.TOTAL=TOTAL; window.CUES=CUES; window.SCENES=SCENES;
+
+/* preview mode */
+const params=new URLSearchParams(location.search);
+if(params.has('render')){ document.body.classList.add('render'); stage.style.transform='none'; seek(0); }
+else{
+  const fit=()=>{const s=Math.min((innerHeight-50)/1920,innerWidth/1080);stage.style.transform=`scale(${s})`;stage.style.margin=`${(1920*s-1920)/2}px ${(1080*s-1080)/2}px`;};
+  addEventListener('resize',fit); fit();
+  let playing=true, t0=performance.now(), pos=0;
+  const au=VOICE?new Audio('voice_en.mp3'):null;
+  const syncAudio=()=>{ if(!au)return; if(playing&&pos<au.duration){ if(Math.abs(au.currentTime-pos)>0.15)au.currentTime=pos; if(au.paused)au.play().catch(()=>{}); } else au.pause(); };
+  const playBtn=document.getElementById('play'), scrub=document.getElementById('scrub'), tm=document.getElementById('time');
+  playBtn.onclick=()=>{playing=!playing;if(playing)t0=performance.now()-pos*1000;playBtn.textContent=playing?'⏸ Pause':'▶ Play'};
+  document.getElementById('restart').onclick=()=>{pos=0;t0=performance.now();playing=true;playBtn.textContent='⏸ Pause'};
+  scrub.oninput=()=>{pos=scrub.value/1000*TOTAL;t0=performance.now()-pos*1000};
+  (function loop(){ if(playing){pos=(performance.now()-t0)/1000; if(pos>=TOTAL){pos=0;t0=performance.now();}}
+    syncAudio(); seek(pos); scrub.value=Math.round(pos/TOTAL*1000); tm.textContent=pos.toFixed(1)+'s / '+TOTAL.toFixed(1)+'s'; requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
