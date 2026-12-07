@@ -135,7 +135,7 @@ class Person{
   this.e('armR').setAttribute('transform',`translate(108,-392) rotate(${-aR+lw*0.6})`);
   this.e('head').setAttribute('transform',`rotate(${(st.headRot||0)+Math.sin((t+this.ph)*2.1)*1.5},0,-440)`);
   // eyes
-  const blink=!st.noBlink && ((t+this.ph*1.7)%3.7)<0.13;
+  const blink=!st.noBlink && ((t+this.ph*1.7)%3.7)<0.13 && !(window.__u<0.6);
   const ex=st.lookX||0, ey=st.lookY||0, eys=st.eyeS||1;
   tf(this.e('eyeL'),-38+ex,-528+ey,eys,0,blink?0.12*eys:eys);
   tf(this.e('eyeR'),38+ex,-528+ey,eys,0,(blink||st.wink)?0.12*eys:eys);
@@ -290,7 +290,8 @@ $('sigW').setAttribute('stroke-dasharray',LW);$('sigH').setAttribute('stroke-das
 
 // ---------- captions ----------
 const CAPS=[
- {id:'c1b',t0:2.82,t1:5.0,y:285,h:200,size:86,html:`<div class="plain"><span class="g">3 вещи,</span> которые нужно знать</div>`},
+ {id:'c0',t0:-0.5788888888888888-0.3,t1:2.93-0.5788888888888888,y:280,h:220,size:66,html:`<div class="plain">Что будет со страховкой,<br>если мужа <span class="g">сократят?</span></div>`},
+ {id:'c1b',t0:3.15-0.5788888888888888,t1:5.0,y:285,h:200,size:86,html:`<div class="plain"><span class="g">3 вещи,</span> которые нужно знать</div>`},
  {id:'c2',t0:5.26,t1:15.0,y:330,h:200,size:70,html:`<div class="in">1. Нет работы —<br>нет страховки${ICON.cross}</div>`},
  {id:'c3a',t0:15.3,t1:22.96,y:330,h:200,size:70,html:`<div class="in">2. Часто всего<br><span class="g">1–2 зарплаты</span></div>`},
  {id:'c3b',t0:22.96,t1:24.1,y:330,h:200,size:70,html:`<div class="in">На сколько лет<br><span class="g">хватит?</span></div>`},
@@ -310,6 +311,7 @@ function capUpdate(t,cover){
    s=pop(t,c.t0,0.45); o=clamp((t-c.t0)/0.12);
    if(t>c.t1){const x=prog(t,c.t1,c.t1+0.22);s*=1-0.4*x;o*=1-x;}
   }
+  if(cover&&c.id!=='c1b'){s=0;o=0;}
   if(cover&&c.id==='c1b'){s=1;o=1;el.style.fontSize='104px';el.style.top='270px';el.style.height='280px';el.innerHTML='<div class="plain g">3 вещи, которые нужно знать</div>';}
   el.style.opacity=o;el.style.transform=`scale(${s.toFixed(4)})`;
  }
@@ -323,29 +325,36 @@ function sceneX(t,[a,b]){
  const xout=-1080*eio(prog(t,b-0.3,b+0.15));
  return xin+xout;
 }
-const wifeTalk=t=>env(t);
+const wifeTalk=t=>env(t+0.5788888888888888);
 
-function render(t,cover){
- tf('bgdeco',0,Math.sin(t*0.5)*10);
+const D=0.5788888888888888, V=3.15, TRI=3.45;
+function render(u,cover){
+ window.__u=u;
+ const t=u-D;
+ tf('bgdeco',0,Math.sin(u*0.5)*10);
  for(const k in SC){const x=sceneX(t,SC[k]);const g=$(k);if(x===null){g.setAttribute('display','none');}else{g.setAttribute('display','inline');tf(g,x,0);}}
  capUpdate(t,cover);
- // ----- S1 -----
+ // ----- S1 (new hook, uses real time u) -----
  {
-  const hTalk=(t>0.8&&t<2.85)?env(t):0;
-  const bubbleS = cover?1: (t<0.88?0:(t<2.9?pop(t,0.88,0.45):Math.max(0,1-eio(prog(t,2.9,3.2)))));
+  const bubbleS = cover?1: (u<0.35?0:(u<V+0.1?pop(u,0.35,0.45):Math.max(0,1-eio(prog(u,V+0.1,V+0.4)))));
   const bb=$('bubble');bb.style.opacity=bubbleS>0.01?Math.min(1,bubbleS*1.5):0;bb.style.transform=`scale(${bubbleS})`;
-  P.h1.update(t,{x:380,y:1445,s:0.85,seated:true,aL:62+Math.sin(t*1.3)*3,aR:20,talk:hTalk,mood:'smile',lookX:4,lookY:-2,headRot:-4});
-  const toCam=t>2.75||cover;
-  P.w1.update(t,{x:830,y:1580,s:0.8,talk:(t<0.88||t>2.85)&&!cover?wifeTalk(t):0,lookX:toCam?0:-9,browR:(t>2.9||cover)?eout(prog(t,2.9,3.1))*20+(cover?20:0):0,browRot:(t>2.9||cover)?-6:0,
-   mood:(toCam&&!(t<0.88||t>2.85))?'smirk':(cover?'smirk':'smile'),aL:8,aR:(t>3.0?30:8)});
-  if(cover)P.w1.update(t,{x:830,y:1580,s:0.8,talk:0,browR:20,browRot:-6,mood:'smirk'});
-  [0,1,2].forEach(i=>{const t0=3.1+i*0.25;const x=prog(t,t0,t0+0.5);const e=back(x);
+  const nod=(u>0.35&&u<1.1)?Math.sin((u-0.35)*14)*4:0;
+  P.h1.update(u,{x:380,y:1445,s:0.85,seated:true,aL:62+Math.sin(u*1.3)*3,aR:20,talk:0,mood:'smile',lookX:4,lookY:-2,headRot:-4+nod});
+  const toCam=u>2.3||cover;
+  const brow=(u>2.55||cover)?eout(prog(u,2.55,2.8))*20+(cover?20:0):0;
+  P.w1.update(u,{x:830,y:1580,s:0.8,talk:cover?0:env(u),lookX:toCam?0:-9,browR:Math.min(20,brow),browRot:(u>2.55||cover)?-6:0,
+   mood:(cover?'smirk':'smile'),aL:8,aR:(u>V?30:8)});
+  if(cover)P.w1.update(u,{x:830,y:1580,s:0.8,talk:0,browR:20,browRot:-6,mood:'smirk'});
+  [0,1,2].forEach(i=>{const t0=TRI+i*0.25;const x=prog(u,t0,t0+0.5);const e=back(x);
    const tx=290+i*250, ty=610;
    const sx=lerp(tx+(i-1)*200,tx,eout(x)), sy=lerp(1300,ty,eout(x));
-   const vis=cover?0:(t>=t0?1:0);
-   const wob=Math.sin((t+i)*3)*3;
+   const vis=cover?0:(u>=t0?1:0);
+   const wob=Math.sin((u+i)*3)*3;
    tf('card'+(i+1),cover?tx:sx,cover?ty:sy,cover?1:clamp(e,0,1.2),cover?wob:lerp(-40+i*30,wob,eout(x)));op('card'+(i+1),vis);
   });
+  // punch-in zoom on the first frames
+  if(!cover&&u<0.8){const z=1.14-0.14*eout(prog(u,0,0.7));const g=$('s1');const x0=sceneX(t,SC.s1)||0;
+   g.setAttribute('transform',`translate(${(x0+540*(1-z)).toFixed(2)},${(1150*(1-z)).toFixed(2)}) scale(${z.toFixed(4)})`);}
  }
  // ----- S2 -----
  {
