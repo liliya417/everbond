@@ -295,7 +295,7 @@ const CAPS=[
  {id:'c3a',t0:15.3,t1:22.96,y:330,h:200,size:70,html:`<div class="in">2. Часто всего<br><span class="g">1–2 зарплаты</span></div>`},
  {id:'c3b',t0:22.96,t1:24.1,y:330,h:200,size:70,html:`<div class="in">На сколько лет<br><span class="g">хватит?</span></div>`},
  {id:'c4',t0:24.34,t1:33.05,y:330,h:200,size:64,html:`<div class="in">3. Ты <span class="g">получатель</span>,<br>но не владелица</div>`},
- {id:'c5a',t0:36.1,t1:40.18,y:330,h:200,size:76,html:`<div class="in">Владелица — <span class="g">ТЫ</span>${ICON.check}</div>`},
+ {id:'c5a',t0:36.02,t1:40.18,y:330,h:200,size:76,html:`<div class="in">Владелица — <span class="g">ТЫ</span>${ICON.check}</div>`},
  {id:'c5b',t0:40.18,t1:43.0,y:330,h:200,size:64,html:`<div class="in">Муж соглашается<br>и <span class="g">подписывает</span></div>`},
  {id:'c6a',t0:44.1,t1:46.46,y:330,h:200,size:64,html:`<div class="in">Надейся на мужа,<br><span class="g">а сама не плошай</span>${ICON.wink}</div>`},
  {id:'c6b',t0:46.46,t1:56.82,y:330,h:200,size:66,html:`<div class="in">Оформление: часто<br><span class="g">1–2 месяца</span>${ICON.hourglass}</div>`},
@@ -410,12 +410,13 @@ function render(t,cover){
  // ----- S5 -----
  {
   const leave=eio(prog(t,41.95,42.4));
-  const ds=pop(t,34.26,0.5);
-  tf('doc5',540,lerp(860,620,leave),ds*(1-leave*0.6));op('doc5',(t>=34.26?1:0)*(1-leave));
-  tf('ownLine5',0,0,t<36.1?0:pop(t,36.1,0.45));
+  const ds=pop(t,33.98,0.5);
+  tf('doc5',540,lerp(860,620,leave),ds*(1-leave*0.6));op('doc5',(t>=33.98?1:0)*(1-leave));
+  tf('ownLine5',0,0,t<36.02?0:pop(t,36.02,0.45));
   const sw=prog(t,37.42,39.5), sh=prog(t,40.62,41.9);
   $('sigW').setAttribute('stroke-dashoffset',(LW*(1-sw)).toFixed(1));
   $('sigH').setAttribute('stroke-dashoffset',(LH*(1-sh)).toFixed(1));
+  op('sigW',sw>0?1:0);op('sigH',sh>0?1:0);
   // pen follows the tip
   let penOn=0,px=0,py=0;
   if(t>=37.3&&t<39.7){penOn=1;const p=$('sigW').getPointAtLength(LW*sw);px=-20+p.x*1.4;py=130+p.y*1.4;}
