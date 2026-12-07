@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel (EN) — 3 things after buying a home</title>
+<style>
+  :root{
+    --bg:#F6F1E9; --ink:#1F2A44; --muted:#6B7280; --accent:#E07A5F;
+    --sage:#3D8B6E; --gold:#F2CC8F; --card:#FFFFFF; --line:#E6DED2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111;}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);
+    font-family:Inter,"Noto Color Emoji",sans-serif;color:var(--ink);}
+  .abs{position:absolute}
+  .scene{position:absolute;inset:0;opacity:0}
+  .center{left:50%;transform:translateX(-50%)}
+  /* background blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+  /* header */
+  #progress{position:absolute;top:96px;left:90px;right:90px;height:12px;display:flex;gap:16px}
+  #progress div{flex:1;background:var(--line);border-radius:6px;overflow:hidden}
+  #progress span{display:block;height:100%;width:0;background:var(--accent);border-radius:6px}
+  .stepLabel{position:absolute;top:170px;left:90px;right:90px;font-size:40px;font-weight:700;
+    letter-spacing:4px;text-transform:uppercase;color:var(--accent)}
+  .stepTitle{position:absolute;top:230px;left:90px;right:90px;font-size:84px;font-weight:800;line-height:1.05;letter-spacing:-1.5px}
+  .card{background:var(--card);border-radius:44px;box-shadow:0 30px 80px rgba(31,42,68,.14),0 4px 12px rgba(31,42,68,.06)}
+  .chip{white-space:nowrap;display:inline-flex;align-items:center;gap:16px;padding:22px 34px;border-radius:999px;font-weight:700;font-size:44px}
+  /* captions */
+  #caption{position:absolute;left:70px;right:70px;top:1395px;text-align:center;font-size:66px;font-weight:800;
+    line-height:1.18;letter-spacing:-.5px}
+  #caption .w{display:inline-block;margin:0 9px;padding:2px 12px;border-radius:16px;transition:none}
+  #caption .w.on{background:var(--ink);color:#fff}
+  #caption .w.key{color:var(--accent)}
+  #caption .w.key.on{background:var(--accent);color:#fff}
+  .mail-row{display:flex;align-items:center;gap:28px;padding:26px 34px;border-bottom:2px solid var(--line)}
+  .mail-ico{width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:46px;flex:none}
+  .mail-from{font-size:40px;font-weight:700}
+  .mail-sub{font-size:32px;color:var(--muted);margin-top:4px}
+  .tag{margin-left:auto;font-size:28px;font-weight:700;padding:10px 20px;border-radius:999px}
+  .big{font-weight:800;letter-spacing:-2px}
+  .handle{position:absolute;bottom:70px;left:0;right:0;text-align:center;font-size:30px;color:var(--muted);font-weight:600;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1" style="width:700px;height:700px;background:#F2CC8F;left:-200px;top:-150px"></div>
+  <div class="blob" id="b2" style="width:640px;height:640px;background:#F4B9A7;right:-220px;top:900px"></div>
+  <div class="blob" id="b3" style="width:560px;height:560px;background:#BFD8CB;left:-160px;top:1500px"></div>
+
+  <div id="progress"><div><span id="p1"></span></div><div><span id="p2"></span></div><div><span id="p3"></span></div></div>
+
+  <!-- ============ SCENE 0: HOOK ============ -->
+  <div class="scene" id="s0">
+    <svg class="abs" id="hookHouse" style="left:290px;top:250px" width="500" height="460" viewBox="0 0 500 460">
+      <path id="hh1" d="M40 220 L250 40 L460 220" fill="none" stroke="#1F2A44" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="hh2" d="M95 180 L95 420 L405 420 L405 180" fill="none" stroke="#1F2A44" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect id="hhDoor" x="205" y="290" width="90" height="130" rx="14" fill="#E07A5F"/>
+      <circle id="hhKnob" cx="275" cy="358" r="7" fill="#fff"/>
+      <rect id="hhWin" x="140" y="235" width="60" height="60" rx="10" fill="#F2CC8F"/>
+      <rect id="hhWin2" x="300" y="235" width="60" height="60" rx="10" fill="#F2CC8F"/>
+    </svg>
+    <div class="abs" id="hookKey" style="left:700px;top:560px;font-size:120px">🔑</div>
+    <div class="abs big" id="hookNum" style="left:0;right:0;top:770px;text-align:center;font-size:170px;color:var(--accent)">3 things</div>
+    <div class="abs big" id="hookSub" style="left:60px;right:60px;top:960px;text-align:center;font-size:76px;line-height:1.05">to do right after<br>you buy a home</div>
+    <div class="abs" id="hookChips" style="left:0;right:0;top:1190px;display:flex;justify-content:center;gap:26px">
+      <div class="chip card hc" style="font-size:40px">📧 Email</div>
+      <div class="chip card hc" style="font-size:40px">💰 Fund</div>
+      <div class="chip card hc" style="font-size:40px">🛡️ Policy</div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 1: EMAIL ============ -->
+  <div class="scene" id="s1">
+    <div class="stepLabel">Step 01</div>
+    <div class="stepTitle" id="s1title">A separate email<br>just for your home</div>
+    <div class="abs card" id="inbox" style="left:90px;width:900px;top:500px;height:700px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:22px;padding:34px 34px 22px">
+        <div style="width:74px;height:74px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800">22</div>
+        <div>
+          <div style="font-size:28px;color:var(--muted);font-weight:600">Inbox</div>
+          <div id="addr" style="font-size:44px;font-weight:800;letter-spacing:-.5px;white-space:nowrap">&nbsp;</div>
+        </div>
+      </div>
+      <div id="search" style="margin:6px 34px 14px;height:84px;border-radius:42px;background:#F1ECE4;display:flex;align-items:center;padding:0 32px;font-size:36px;color:var(--muted);gap:18px">
+        <span>🔍</span><span id="searchText">Search mail</span><span id="cursor" style="width:3px;height:42px;background:var(--ink);opacity:0"></span>
+      </div>
+      <div id="mails">
+        <div class="mail-row" id="m1"><div class="mail-ico" style="background:#E3F0EA">🛡️</div><div><div class="mail-from">Warranty</div><div class="mail-sub">HVAC system · 10-year warranty</div></div><div class="tag" style="background:#E3F0EA;color:var(--sage)">Warranty</div></div>
+        <div class="mail-row" id="m2"><div class="mail-ico" style="background:#FBEFD9">🧾</div><div><div class="mail-from">Receipt</div><div class="mail-sub">Refrigerator · purchase receipt</div></div><div class="tag" style="background:#FBEFD9;color:#B7791F">Receipt</div></div>
+        <div class="mail-row" id="m3"><div class="mail-ico" style="background:#FBE3DC">🔨</div><div><div class="mail-from">Invoice · Contractor</div><div class="mail-sub">Roof repair · contractor invoice</div></div><div class="tag" style="background:#FBE3DC;color:var(--accent)">Invoice</div></div>
+        <div class="mail-row" id="m4"><div class="mail-ico" style="background:#E4E9F5">💡</div><div><div class="mail-from">Bills</div><div class="mail-sub">Electric · water · gas</div></div><div class="tag" style="background:#E4E9F5;color:#3B4F86">Bill</div></div>
+      </div>
+    </div>
+    <div class="abs chip" id="fastChip" style="left:50%;top:1240px;background:var(--sage);color:#fff;box-shadow:0 20px 50px rgba(61,139,110,.35)">⚡ Found in 1 second</div>
+  </div>
+
+  <!-- ============ SCENE 2: SAVINGS ============ -->
+  <div class="scene" id="s2">
+    <div class="stepLabel">Step 02</div>
+    <div class="stepTitle">Savings account<br>for home repairs</div>
+    <!-- jar -->
+    <svg class="abs" id="jar" style="left:90px;top:520px" width="380" height="520" viewBox="0 0 380 520">
+      <defs><clipPath id="jarClip"><path d="M60 110 Q40 130 40 170 L40 450 Q40 490 80 490 L300 490 Q340 490 340 450 L340 170 Q340 130 320 110 Z"/></clipPath></defs>
+      <rect x="95" y="40" width="190" height="60" rx="16" fill="#1F2A44"/>
+      <g clip-path="url(#jarClip)">
+        <rect x="0" y="0" width="380" height="520" fill="#FFFFFF"/>
+        <rect id="jarFill" x="0" y="490" width="380" height="400" fill="#3D8B6E"/>
+        <rect id="jarFill2" x="0" y="490" width="380" height="14" fill="#5FB08F"/>
+      </g>
+      <path d="M60 110 Q40 130 40 170 L40 450 Q40 490 80 490 L300 490 Q340 490 340 450 L340 170 Q340 130 320 110 Z" fill="none" stroke="#1F2A44" stroke-width="14"/>
+      <text id="jarLabel" x="190" y="320" text-anchor="middle" font-family="Inter" font-weight="800" font-size="64" fill="#1F2A44" stroke="#fff" stroke-width="12" paint-order="stroke">$0</text>
+    </svg>
+    <div class="abs" id="coin1" style="left:230px;top:430px;font-size:80px">🪙</div>
+    <div class="abs" id="coin2" style="left:170px;top:430px;font-size:80px">🪙</div>
+    <div class="abs" id="coin3" style="left:290px;top:430px;font-size:80px">🪙</div>
+
+    <div class="abs card" id="rule" style="left:510px;top:560px;width:480px;padding:40px 40px">
+      <div style="font-size:34px;color:var(--muted);font-weight:600">Rule of thumb</div>
+      <div class="big" style="font-size:120px;color:var(--sage);line-height:1">~1%</div>
+      <div style="font-size:36px;font-weight:700;margin-top:8px">of home value<br>per year</div>
+    </div>
+
+    <div class="abs card" id="calc" style="left:510px;top:930px;width:480px;padding:36px 40px">
+      <div style="font-size:36px;color:var(--muted);font-weight:600">Home price</div>
+      <div class="big" id="calcHome" style="font-size:72px">$600,000</div>
+      <div id="calcYear" style="font-size:36px;font-weight:700;color:var(--muted);margin-top:6px">× 1% = $6,000 / year</div>
+      <div style="height:2px;background:var(--line);margin:18px 0"></div>
+      <div id="calcMonth" class="big" style="font-size:96px;color:var(--accent);line-height:1">$<span id="mNum">0</span><span style="font-size:44px;color:var(--ink)"> /mo</span></div>
+    </div>
+
+    <div class="abs" id="breakRow" style="left:90px;right:90px;top:1110px;display:flex;gap:30px;justify-content:center">
+      <div class="card" id="br1" style="flex:1;padding:30px;text-align:center">
+        <div style="font-size:90px">❄️</div><div style="font-size:36px;font-weight:800;margin-top:6px">Air conditioner</div>
+        <div class="brx" style="font-size:30px;font-weight:700;color:var(--accent);margin-top:6px">broke</div>
+      </div>
+      <div class="card" id="br2" style="flex:1;padding:30px;text-align:center">
+        <div style="font-size:90px">🚿</div><div style="font-size:36px;font-weight:800;margin-top:6px">Water heater</div>
+        <div class="brx" style="font-size:30px;font-weight:700;color:var(--accent);margin-top:6px">broke</div>
+      </div>
+    </div>
+    <div class="abs chip" id="okChip" style="left:50%;top:1000px;background:var(--sage);color:#fff;box-shadow:0 20px 50px rgba(61,139,110,.35)">✅ The money is already there</div>
+  </div>
+
+  <!-- ============ SCENE 3: TERM LIFE ============ -->
+  <div class="scene" id="s3">
+    <div class="stepLabel" id="s3label">Step 03 · most important</div>
+    <div class="stepTitle">Term life policy<br>to cover the mortgage</div>
+    <svg class="abs" id="famHouse" style="left:240px;top:600px" width="600" height="560" viewBox="0 0 600 560">
+      <!-- umbrella / shield -->
+      <g id="umb" opacity="0">
+        <path d="M40 210 Q300 -60 560 210 Q495 170 430 210 Q365 170 300 210 Q235 170 170 210 Q105 170 40 210 Z" fill="#3D8B6E"/>
+        <text x="300" y="150" text-anchor="middle" font-family="Inter" font-weight="800" font-size="44" fill="#fff">TERM LIFE</text>
+      </g>
+      <g id="houseG">
+        <path d="M110 330 L300 200 L490 330" fill="#F6F1E9" stroke="#1F2A44" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="150" y="315" width="300" height="200" fill="#fff" stroke="#1F2A44" stroke-width="18" stroke-linejoin="round"/>
+        <!-- family -->
+        <g id="fam" opacity="0">
+          <circle cx="225" cy="390" r="22" fill="#1F2A44"/><rect x="200" y="418" width="50" height="78" rx="22" fill="#1F2A44"/>
+          <circle cx="300" cy="385" r="24" fill="#E07A5F"/><rect x="273" y="415" width="54" height="82" rx="24" fill="#E07A5F"/>
+          <circle cx="370" cy="420" r="17" fill="#B7791F"/><rect x="351" y="442" width="38" height="54" rx="17" fill="#B7791F"/>
+        </g>
+      </g>
+    </svg>
+    <div class="abs chip card" id="salary" style="left:90px;top:1150px">💼 Your paycheck</div>
+    <div class="abs chip card" id="mortChip" style="left:560px;top:1150px">🏦 Mortgage</div>
+    <div class="abs" id="mortBar" style="left:90px;right:90px;top:1270px;height:44px;border-radius:22px;background:var(--line);overflow:hidden">
+      <div id="mortFill" style="height:100%;width:0;background:var(--sage)"></div>
+    </div>
+    <div class="abs" id="mortTxt" style="left:90px;right:90px;top:1324px;text-align:right;font-size:30px;font-weight:700;color:var(--sage)">100% covered</div>
+    <!-- dom vs dolg -->
+    <div class="abs" id="domDolg" style="left:0;right:0;top:470px;display:flex;justify-content:center;gap:40px">
+      <div class="card" style="padding:28px 48px;font-size:64px;font-weight:800;color:var(--sage)">🏡 Home</div>
+      <div class="card" style="padding:28px 48px;font-size:64px;font-weight:800;color:#9CA3AF;position:relative">
+        Debt<div id="strike" style="position:absolute;left:30px;top:50%;height:8px;width:0;background:var(--accent);border-radius:4px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 4: CTA ============ -->
+  <div class="scene" id="s4">
+    <div class="abs" id="ctaRow" style="left:0;right:0;top:260px;display:flex;justify-content:center;gap:36px">
+      <div class="card" id="save" style="width:420px;padding:44px 20px;text-align:center">
+        <svg width="120" height="140" viewBox="0 0 120 140"><path d="M20 10 H100 V130 L60 100 L20 130 Z" fill="#E07A5F"/></svg>
+        <div style="font-size:48px;font-weight:800;margin-top:14px">Save this</div>
+      </div>
+      <div class="card" id="share" style="width:420px;padding:44px 20px;text-align:center">
+        <svg width="140" height="140" viewBox="0 0 140 140"><path d="M10 65 L130 10 L95 130 L68 85 Z" fill="#1F2A44"/><path d="M68 85 L130 10" stroke="#fff" stroke-width="8"/></svg>
+        <div style="font-size:48px;font-weight:800;margin-top:14px">Send to a friend</div>
+      </div>
+    </div>
+    <div class="abs card" id="dm" style="left:90px;right:90px;top:720px;padding:44px">
+      <div style="display:flex;align-items:center;gap:20px;margin-bottom:30px">
+        <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#F2CC8F,#E07A5F)"></div>
+        <div style="font-size:38px;font-weight:800">Direct</div>
+      </div>
+      <div id="bubble" style="display:inline-block;background:#3B82F6;color:#fff;font-size:42px;font-weight:600;padding:26px 36px;border-radius:40px 40px 10px 40px;float:right;max-width:760px">
+        <span id="dmText"></span><span id="dmCursor">|</span>
+      </div>
+      <div style="clear:both"></div>
+    </div>
+    <div class="abs chip" id="dmBtn" style="left:50%;top:1150px;background:var(--ink);color:#fff;font-size:50px;padding:30px 50px">✉️ Send me a DM</div>
+  </div>
+
+  <div id="caption"></div>
+  <div class="handle" id="disc">Educational content · not financial advice</div>
+</div>
+
+<script src="words_en.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const easeOut = x=>1-Math.pow(1-x,3);
+const easeInOut = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back = x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// pop-in transform helper (keeps a base transform)
+function pop(el,t,a,dur=.45,base=''){const p=prog(t,a,a+dur);el.style.opacity=clamp(p*2);el.style.transform=`${base} scale(${.6+.4*back(p)})`;}
+function slideUp(el,t,a,dur=.5,dist=60,base=''){const p=easeOut(prog(t,a,a+dur));el.style.opacity=p;el.style.transform=`${base} translateY(${(1-p)*dist}px)`;}
+function sceneAlpha(t,a,b,f=.35){return Math.min(prog(t,a-f,a),1-prog(t,b-f,b));}
+
+const SCENES=[['s0',0,4.75],['s1',4.75,20.25],['s2',20.25,36.0],['s3',36.0,48.05],['s4',48.05,99]];
+
+// captions chunking
+const chunks=[];{let cur=[];WORDS.forEach((w,i)=>{cur.push(i);const txt=w[0];const brk=/[.,—!?]$/.test(txt)||w[3]==='email'||cur.length>=3||(WORDS[i+1]&&WORDS[i+1][3]==='email');if(brk){chunks.push(cur);cur=[];}});if(cur.length)chunks.push(cur);}
+let lastChunk=-1;
+function renderCaption(t){
+  let ci=-1;
+  for(let k=0;k<chunks.length;k++){const s=WORDS[chunks[k][0]][1];const nextS=k+1<chunks.length?WORDS[chunks[k+1][0]][1]:1e9;const e=Math.min(WORDS[chunks[k].at(-1)][2]+.6,nextS);if(t>=s-0.05&&t<e){ci=k;break;}}
+  const el=$('caption');
+  if(ci!==lastChunk){el.innerHTML=ci<0?'':chunks[ci].map(i=>`<span class="w${KEY.has(WORDS[i][0])?' key':''}" data-i="${i}">${WORDS[i][0]}</span>`).join(' ');lastChunk=ci;}
+  if(ci<0)return;
+  const s=WORDS[chunks[ci][0]][1];const p=easeOut(prog(t,s-.05,s+.15));
+  el.style.opacity=p;el.style.transform=`translateY(${(1-p)*20}px) scale(${.96+.04*p})`;
+  el.querySelectorAll('.w').forEach(sp=>{const w=WORDS[+sp.dataset.i];sp.classList.toggle('on',t>=w[1]-.03&&t<Math.max(w[2],w[1]+.18)+.05);});
+}
+
+function typeText(t,a,b,str){const n=Math.round(prog(t,a,b)*str.length);return str.slice(0,n);}
+
+function warp(te){const A=ANCHORS;if(te<=A[0][1])return te;for(let i=0;i<A.length-1;i++){const [r0,e0]=A[i],[r1,e1]=A[i+1];if(te<=e1)return r0+(te-e0)*(r1-r0)/(e1-e0);}return A.at(-1)[0]+(te-A.at(-1)[1]);}
+window.render=function(tReal){const t=warp(tReal);
+  // background drift
+  $('b1').style.transform=`translate(${Math.sin(t*.4)*40}px,${Math.cos(t*.3)*30}px)`;
+  $('b2').style.transform=`translate(${Math.cos(t*.35)*50}px,${Math.sin(t*.25)*40}px)`;
+  $('b3').style.transform=`translate(${Math.sin(t*.3)*40}px,${Math.cos(t*.45)*30}px)`;
+  // progress bars
+  $('p1').style.width=prog(t,4.75,20.25)*100+'%';
+  $('p2').style.width=prog(t,20.25,36)*100+'%';
+  $('p3').style.width=prog(t,36,48.05)*100+'%';
+  $('progress').style.opacity=1-prog(t,47.8,48.3);
+  for(const [id,a,b] of SCENES){const el=$(id);const al=sceneAlpha(t,a,b);el.style.opacity=al;el.style.display=al>0.001?'block':'none';}
+
+  // ---- S0 hook
+  if(t<5){
+    const d1=prog(t,0,.7),d2=prog(t,.3,1.0);
+    const hh1=$('hh1'),hh2=$('hh2');const L1=hh1.getTotalLength(),L2=hh2.getTotalLength();
+    hh1.style.strokeDasharray=L1;hh1.style.strokeDashoffset=L1*(1-easeOut(d1));
+    hh2.style.strokeDasharray=L2;hh2.style.strokeDashoffset=L2*(1-easeOut(d2));
+    ['hhDoor','hhKnob','hhWin','hhWin2'].forEach((id,i)=>{$(id).style.opacity=prog(t,.8+i*.1,1.1+i*.1);});
+    const hk=$('hookKey');const kp=prog(t,1.2,1.8);hk.style.opacity=kp;hk.style.transform=`rotate(${(1-easeOut(kp))*-60+Math.sin(t*3)*6}deg) translateY(${(1-easeOut(kp))*-80}px)`;
+    pop($('hookNum'),t,.35,.5);
+    slideUp($('hookSub'),t,2.7,.5);
+    document.querySelectorAll('.hc').forEach((c,i)=>pop(c,t,1.15+i*.25,.4));
+    $('hookHouse').style.transform=`scale(${1+t*.015})`;
+  }
+
+  // ---- S1 email
+  if(t>4 && t<21){
+    slideUp($('s1title'),t,4.85,.5,40);
+    slideUp($('inbox'),t,6.6,.6,120);
+    const addr='22mainstreet@gmail.com';
+    $('addr').textContent=t<9.28?'New inbox for your home':typeText(t,9.28,12.3,addr);
+    $('addr').style.color=t<9.28?'var(--muted)':'var(--ink)';
+    const times=[12.96,14.0,14.56,16.24];
+    ['m1','m2','m3','m4'].forEach((id,i)=>{const el=$(id);const p=easeOut(prog(t,times[i],times[i]+.45));
+      el.style.opacity=p;el.style.transform=`translateX(${(1-p)*-200}px)`;
+      // highlight warranty match during search
+      const hl=prog(t,18.9,19.2)*(1-prog(t,20,20.3));
+      el.style.background=(i===0&&hl>0)?`rgba(61,139,110,${.16*hl})`:'transparent';
+      if(i>0) el.style.opacity=p*(1-.6*hl);
+    });
+    const st=$('searchText');
+    if(t>=18){st.textContent=typeText(t,18,18.8,'warranty');st.style.color='var(--ink)';}else{st.textContent='Search mail';st.style.color='var(--muted)';}
+    $('cursor').style.opacity=(t>=17.9&&t<19.6&&Math.floor(t*3)%2===0)?1:0;
+    $('search').style.boxShadow=t>=18?`0 0 0 4px rgba(224,122,95,${.6*prog(t,18,18.3)})`:'none';
+    pop($('fastChip'),t,19.3,.45,'translateX(-50%)');
+  }
+
+  // ---- S2 savings
+  if(t>19.5 && t<36.5){
+    slideUp($('jar'),t,21.3,.6,80);
+    // jar fills from 22.4 to 31.6 then drains a bit at 32.6-34.6 then holds
+    let lvl=.08+.72*easeInOut(prog(t,22.5,31.6));
+    lvl-=.28*easeInOut(prog(t,32.6,34.6));
+    const y=490-lvl*400;$('jarFill').setAttribute('y',y);$('jarFill2').setAttribute('y',y);
+    const dollars=Math.round(lvl/.8*6000/100)*100;$('jarLabel').textContent='$'+dollars.toLocaleString('en-US');
+    
+    [['coin1',23.0],['coin2',25.2],['coin3',30.3]].forEach(([id,a])=>{const p=prog(t,a,a+.6);const el=$(id);el.style.opacity=p>0&&p<1?1-Math.pow(p,4):0;el.style.transform=`translateY(${easeOut(p)*220}px) rotate(${p*180}deg)`;});
+    slideUp($('rule'),t,24.5,.5,60);
+    slideUp($('calc'),t,28.3,.5,60);
+    $('calcYear').style.opacity=prog(t,29.6,30.0);
+    $('mNum').textContent=Math.round(500*easeOut(prog(t,30.2,31.0)));
+    $('calcMonth').style.transform=`scale(${1+.08*Math.sin(Math.PI*prog(t,30.9,31.5))})`;$('calcMonth').style.transformOrigin='left center';
+    // move cards up to make room for breakage row
+    const shift=easeInOut(prog(t,31.6,32.2));
+    $('rule').style.opacity=Math.min(+$('rule').style.opacity,1-shift);
+    $('calc').style.transform+=` translateY(${-370*shift}px)`;
+    pop($('br1'),t,32.6,.45);pop($('br2'),t,33.7,.45);
+    const shake=(a)=>t>a&&t<a+.6?Math.sin(t*60)*8*(1-prog(t,a,a+.6)):0;
+    $('br1').style.transform+=` translateX(${shake(32.9)}px)`;$('br2').style.transform+=` translateX(${shake(34.0)}px)`;
+    document.querySelectorAll('.brx').forEach(e=>{const ok=t>=34.75;e.textContent=ok?'paid from the fund ✓':'broke';e.style.color=ok?'var(--sage)':'var(--accent)';});
+    pop($('okChip'),t,34.75,.45,'translateX(-50%)');
+  }
+
+  // ---- S3 term life
+  if(t>35.4 && t<48.5){
+    const lab=$('s3label');lab.style.transform=`scale(${1+.08*Math.sin(Math.PI*prog(t,36.9,37.6))})`;lab.style.transformOrigin='left center';
+    slideUp($('famHouse'),t,36.2,.6,80);
+    $('fam').setAttribute('opacity',prog(t,38.4,38.9));
+    pop($('salary'),t,40.3,.45);
+    const um=$('umb');const up=easeOut(prog(t,42.3,43.0));um.setAttribute('opacity',up);um.setAttribute('transform',`translate(0 ${(1-up)*-120})`);
+    pop($('mortChip'),t,44.2,.45);
+    $('mortBar').style.opacity=prog(t,44.3,44.6);$('mortFill').style.width=easeInOut(prog(t,44.5,45.6))*100+'%';
+    $('mortTxt').style.opacity=prog(t,45.4,45.8);
+    // final: dom vs dolg
+    const dd=$('domDolg');slideUp(dd,t,46.7,.4,40);
+    $('strike').style.width=easeOut(prog(t,47.45,47.85))*(220)+'px';
+    $('s3').querySelector('.stepTitle').style.opacity=1-prog(t,46.5,46.8);
+  }
+
+  // ---- S4 CTA
+  if(t>47.5){
+    pop($('save'),t,48.1,.45);pop($('share'),t,48.95,.45);
+    $('save').style.transform+=` rotate(${t>48.6&&t<49.2?Math.sin(t*30)*3:0}deg)`;
+    slideUp($('dm'),t,50.1,.5,80);
+    $('dmText').textContent=typeText(t,50.4,52.9,'How much is a policy for my mortgage?');
+    $('dmCursor').style.opacity=(t<53.2&&Math.floor(t*3)%2===0)?1:0;
+    const b=$('dmBtn');pop(b,t,52.9,.45,'translateX(-50%)');
+    if(t>53.4)b.style.transform=`translateX(-50%) scale(${1+.05*Math.sin((t-53.4)*7)})`;
+  }
+  $('disc').style.opacity=prog(t,48,48.5);
+
+  renderCaption(tReal);
+};
+window.render(0);
+</script>
+</body>
+</html>
