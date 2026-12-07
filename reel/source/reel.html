@@ -12,6 +12,7 @@ svg text{font-family:'Mont',sans-serif;}
 .cap .plain{padding:0 10px;}
 .g{color:#F2C14E;}
 .ico{display:inline-block;width:1em;height:1em;vertical-align:-0.14em;margin-left:0.15em;}
+#usa{position:absolute;left:50%;top:256px;transform:translateX(-50%);white-space:nowrap;background:#1E3A5F;color:#FFFFFF;font-weight:800;font-size:40px;line-height:1;padding:11px 30px;border-radius:30px;border:4px solid #F2C14E;}
 #bubble{position:absolute;left:70px;top:600px;width:690px;background:#FFFFFF;color:#0B1F3A;border-radius:56px;
  padding:30px 36px;font-weight:800;font-size:60px;line-height:1.14;text-align:center;box-sizing:border-box;
  transform-origin:310px 100%;opacity:0;border:8px solid #A8C5E2;}
@@ -23,6 +24,7 @@ svg text{font-family:'Mont',sans-serif;}
 <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 <div id="bubble"></div>
 <div id="caps"></div>
+<div id="usa">Для тех, кто живёт в <span class="g">США</span></div>
 </div>
 <script>
 const C={bg:'#0B1F3A',mid:'#1E3A5F',lb:'#A8C5E2',w:'#FFFFFF',gold:'#F2C14E',coral:'#E85D5D'};
@@ -290,17 +292,17 @@ $('sigW').setAttribute('stroke-dasharray',LW);$('sigH').setAttribute('stroke-das
 
 // ---------- captions ----------
 const CAPS=[
- {id:'c0',t0:-0.5788888888888888-0.3,t1:2.93-0.5788888888888888,y:280,h:220,size:66,html:`<div class="plain">Что будет со страховкой,<br>если мужа <span class="g">сократят?</span></div>`},
- {id:'c1b',t0:3.15-0.5788888888888888,t1:5.0,y:285,h:200,size:86,html:`<div class="plain"><span class="g">3 вещи,</span> которые нужно знать</div>`},
- {id:'c2',t0:5.26,t1:15.0,y:330,h:200,size:70,html:`<div class="in">1. Нет работы —<br>нет страховки${ICON.cross}</div>`},
- {id:'c3a',t0:15.3,t1:22.96,y:330,h:200,size:70,html:`<div class="in">2. Часто всего<br><span class="g">1–2 зарплаты</span></div>`},
- {id:'c3b',t0:22.96,t1:24.1,y:330,h:200,size:70,html:`<div class="in">На сколько лет<br><span class="g">хватит?</span></div>`},
- {id:'c4',t0:24.34,t1:33.05,y:330,h:200,size:64,html:`<div class="in">3. Ты <span class="g">получатель</span>,<br>но не владелица</div>`},
- {id:'c5a',t0:36.02,t1:40.18,y:330,h:200,size:76,html:`<div class="in">Владелица — <span class="g">ТЫ</span>${ICON.check}</div>`},
- {id:'c5b',t0:40.18,t1:43.0,y:330,h:200,size:64,html:`<div class="in">Муж соглашается<br>и <span class="g">подписывает</span></div>`},
- {id:'c6a',t0:44.1,t1:46.46,y:330,h:200,size:64,html:`<div class="in">Надейся на мужа,<br><span class="g">а сама не плошай</span>${ICON.wink}</div>`},
- {id:'c6b',t0:46.46,t1:56.82,y:330,h:200,size:66,html:`<div class="in">Оформление: часто<br><span class="g">1–2 месяца</span>${ICON.hourglass}</div>`},
- {id:'c6c',t0:56.82,t1:999,y:330,h:200,size:80,html:`<div class="in">Отправь <span class="g">подруге</span>${ICON.letter}</div>`},
+ {id:'c0',t0:-0.5788888888888888-0.3,t1:2.93-0.5788888888888888,y:302,h:220,size:66,html:`<div class="plain">Что будет со страховкой,<br>если мужа <span class="g">сократят?</span></div>`},
+ {id:'c1b',t0:3.15-0.5788888888888888,t1:5.0,y:302,h:200,size:86,html:`<div class="plain"><span class="g">3 вещи,</span> которые нужно знать</div>`},
+ {id:'c2',t0:5.26,t1:15.0,y:350,h:200,size:70,html:`<div class="in">1. Нет работы —<br>нет страховки${ICON.cross}</div>`},
+ {id:'c3a',t0:15.3,t1:22.96,y:350,h:200,size:70,html:`<div class="in">2. Часто всего<br><span class="g">1–2 зарплаты</span></div>`},
+ {id:'c3b',t0:22.96,t1:24.1,y:350,h:200,size:70,html:`<div class="in">На сколько лет<br><span class="g">хватит?</span></div>`},
+ {id:'c4',t0:24.34,t1:33.05,y:350,h:200,size:64,html:`<div class="in">3. Ты <span class="g">получатель</span>,<br>но не владелица</div>`},
+ {id:'c5a',t0:36.02,t1:40.18,y:350,h:200,size:76,html:`<div class="in">Владелица — <span class="g">ТЫ</span>${ICON.check}</div>`},
+ {id:'c5b',t0:40.18,t1:43.0,y:350,h:200,size:64,html:`<div class="in">Муж соглашается<br>и <span class="g">подписывает</span></div>`},
+ {id:'c6a',t0:44.1,t1:46.46,y:350,h:200,size:64,html:`<div class="in">Надейся на мужа,<br><span class="g">а сама не плошай</span>${ICON.wink}</div>`},
+ {id:'c6b',t0:46.46,t1:56.82,y:350,h:200,size:66,html:`<div class="in">Оформление: часто<br><span class="g">1–2 месяца</span>${ICON.hourglass}</div>`},
+ {id:'c6c',t0:56.82,t1:999,y:350,h:200,size:80,html:`<div class="in">Отправь <span class="g">подруге</span>${ICON.letter}</div>`},
 ];
 $('caps').innerHTML=CAPS.map(c=>`<div class="cap" id="${c.id}" style="top:${c.y}px;height:${c.h}px;font-size:${c.size}px">${c.html}</div>`).join('');
 $('bubble').innerHTML=`“У меня есть страховка на работе”${ICON.think}<div class="tail"></div>`;
@@ -312,7 +314,7 @@ function capUpdate(t,cover){
    if(t>c.t1){const x=prog(t,c.t1,c.t1+0.22);s*=1-0.4*x;o*=1-x;}
   }
   if(cover&&c.id!=='c1b'){s=0;o=0;}
-  if(cover&&c.id==='c1b'){s=1;o=1;el.style.fontSize='104px';el.style.top='270px';el.style.height='280px';el.innerHTML='<div class="plain g">3 вещи, которые нужно знать</div>';}
+  if(cover&&c.id==='c1b'){s=1;o=1;el.style.fontSize='104px';el.style.top='322px';el.style.height='280px';el.innerHTML='<div class="plain g">3 вещи, которые нужно знать</div>';}
   el.style.opacity=o;el.style.transform=`scale(${s.toFixed(4)})`;
  }
 }
