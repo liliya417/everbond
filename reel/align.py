@@ -1,9 +1,9 @@
 # Usage: python3 align.py page.html words.json out.js
 # Maps a transcript's word timings onto the page's caption words (in order) and writes window.VOICE.
-import sys, re, json, difflib
+import sys, re, json, difflib, ast
 page, wj, out = sys.argv[1:4]
 s = open(page, encoding='utf-8').read()
-cap = [w for block in re.findall(r"cues:(\[[^\]]*\])", s) for c in json.loads(block) for w in c.split()]
+cap = [w for block in re.findall(r"cues:(\[[^\]]*\])", s) for c in ast.literal_eval(block) for w in c.split()]
 d = json.load(open(wj)); d = d['words'] if isinstance(d, dict) else d
 tw = [w for w in d if w.get('type', 'word') == 'word']
 norm = lambda w: re.sub(r"[^\w']", '', w.lower().replace('’', "'"))
