@@ -63,7 +63,7 @@ LABELS = [  # quoted string literals, longest/most specific first
  ("'ВЛАДЕЛИЦА'","'OWNER'"),("'Владелец: ТЫ'","'Owner: YOU'"),("'ПОЛИС'","'POLICY'"),("'ТВОЯ'","'YOURS'"),
  ("'Алименты'","'Child support'"),("'Страховка'","'Insurance'"),("'ОСТАЁТСЯ ✓'","'STAYS ✓'"),("'СКОЛЬКО СТОИТ?'","'HOW MUCH?'"),
  ("'♥ здоров'","'♥ healthy'"),("'не курит'","'non-smoker'"),("'сумма'","'coverage'"),("'срок'","'term'"),("'20 лет'","'20 years'"),
- ("'в месяц'","'per month'"),("'*ориентировочно; цена зависит от здоровья, возраста и страховой компании'","'*estimate; actual price depends on health, age and insurer'"),
+ ("'в месяц'","'per month'"),("'$1 000 000'","'$1,000,000'"),("'*ориентировочно; цена зависит от здоровья, возраста и страховой компании'","'*estimate; actual price depends on health, age and insurer'"),
  ("'НЕ ПРО НЕДОВЕРИЕ'","'NOT ABOUT DISTRUST'"),("'ПРО ДЕТЕЙ'","'ABOUT THE KIDS'"),("'ПОДПИСАТЬСЯ'","'FOLLOW'"),("'✓ ВЫ С НАМИ'","'✓ FOLLOWING'"),
  ("'СОВЕТ 1 ИЗ 3'","'TIP 1 OF 3'"),("'СОВЕТ 2 ИЗ 3'","'TIP 2 OF 3'"),("'СОВЕТ 3 ИЗ 3'","'TIP 3 OF 3'"),
 ]

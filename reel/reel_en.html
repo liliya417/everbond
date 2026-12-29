@@ -25,6 +25,20 @@
   #capBox .w{display:inline-block;margin:0 .13em;transition:none}
   #capBox .w.on{color:var(--yel)}
   #capBox .w.off{opacity:.55}
+
+  /* ---- "top video" layout (?top=1). Sharp video sits at y 290–810 (head ≈ y 325, below the bar/chip and app top bar) ---- */
+  /* ---- "top video" layout (?top=1): a person's video shows through the transparent top segment ---- */
+  #bgfill,#topshade{display:none}
+  body.top #stage{background:transparent!important}
+  body.top.render,body.top.render html{background:transparent}
+  body.top #bgfill{display:block;position:absolute;left:0;right:0;top:760px;bottom:0;background:var(--cream);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 110px);mask-image:linear-gradient(to bottom,transparent 0,#000 110px)}
+  body.top #topshade{display:block;position:absolute;left:0;right:0;top:0;height:240px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0))}
+  body.top #art{top:830px;height:520px}
+  body.top #cap{top:1370px;left:40px;right:170px}
+  body.top #capBox{max-width:870px;font-size:60px}
+  body.top #bar{background:rgba(255,255,255,.35)}
+  body.top #barFill{background:#fff!important}
   /* controls (preview only) */
   #ctl{display:flex;gap:12px;align-items:center;margin-top:10px;color:#ddd;font-size:14px}
   #ctl button{background:#333;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-size:14px;cursor:pointer}
@@ -86,6 +100,7 @@
 <body>
 <div id="wrap">
   <div id="stage">
+    <div id="bgfill"></div><div id="topshade"></div>
     <div id="bar"><div id="barFill"></div></div>
     <div id="chip"></div>
     <div id="art"></div>
@@ -521,6 +536,8 @@ SCENES.forEach(s=>{
 const stage=document.getElementById('stage'), art=document.getElementById('art'), capBox=document.getElementById('capBox'),
       chip=document.getElementById('chip'), barFill=document.getElementById('barFill');
 let curScene=-1, curCue=-1;
+const TOPMODE=new URLSearchParams(location.search).has('top'); if(TOPMODE){document.body.classList.add('top');document.documentElement.style.background='transparent';document.body.style.background='transparent';}
+const bgfill=document.getElementById('bgfill');
 function easeOutBack(x){const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
 function seek(time){
   time=Math.max(0,Math.min(TOTAL-0.001,time));
@@ -528,11 +545,11 @@ function seek(time){
   const s=SCENES[si];
   if(si!==curScene){
     curScene=si;
-    stage.style.background=s.bg;
+    (TOPMODE?bgfill:stage).style.background=s.bg;
     art.innerHTML=`<svg viewBox="0 0 1080 1100" xmlns="http://www.w3.org/2000/svg"><g class="sceneIn">${s.art(s.c,s.at)}</g></svg>`;
     chip.textContent=s.chip; chip.style.opacity=s.chip?1:0;
     const dark=[CORAL,TEAL,PURPLE].includes(s.bg);
-    chip.style.background=dark?'#fff':NAVY; chip.style.color=dark?NAVY:'#fff';
+    chip.style.background=(dark&&!TOPMODE)?'#fff':NAVY; chip.style.color=(dark&&!TOPMODE)?NAVY:'#fff';
     barFill.style.background=dark?'#fff':NAVY;
   }
   const local=(time-s.start)*1000;
